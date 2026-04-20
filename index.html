@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oakland Cemetery — Memorial Archive for Children, 1900–2000</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =============================================================
+       Oakland Cemetery Memorial Archive — design tokens
+       Palette inspired by Oakland Cemetery, Iowa City, Iowa:
+       parchment, weathered limestone, oak bark, moss,
+       oxidized-bronze (after the Black Angel), aged gold.
+       ============================================================= */
+    :root {
+      --parchment:      #efe7d5;
+      --parchment-2:    #f6f0e0;
+      --parchment-3:    #faf5e8;
+      --stone:          #d8cdb5;
+      --stone-dark:     #a89b7f;
+      --stone-edge:     #8a7d5d;
+      --ink:            #2a2520;
+      --ink-soft:       #4a4035;
+      --ink-muted:      #6b5e4e;
+      --oak:            #5c4431;
+      --oak-light:      #8b6b4a;
+      --moss:           #4d5a3c;
+      --moss-light:     #6b7b58;
+      --bronze:         #7a6238;
+      --bronze-light:   #a68853;
+      --gold:           #b89d68;
+      --angel:          #1e2522;   /* after the oxidized bronze */
+      --angel-2:        #2a332e;
+      --rule:           #8a7d5d;
+      --rule-soft:      #c4b89e;
+      --shadow-warm:    0 2px 14px rgba(90, 68, 49, 0.12);
+      --shadow-deep:    0 12px 40px rgba(42, 37, 32, 0.25);
+
+      --ff-display: 'Cormorant Garamond', 'Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --ff-body:    'EB Garamond', Garamond, 'Palatino Linotype', Georgia, serif;
+
+      --radius: 3px;
+      --radius-lg: 6px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--ff-body);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 50% -200px, rgba(184, 157, 104, 0.22), transparent 70%),
+        radial-gradient(900px 900px at 100% 100%, rgba(77, 90, 60, 0.10), transparent 70%),
+        var(--parchment);
+      min-height: 100vh;
+    }
+    /* Subtle paper-grain overlay */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background-image:
+        radial-gradient(rgba(90, 68, 49, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(42, 37, 32, 0.03) 1px, transparent 1px);
+      background-size: 3px 3px, 7px 7px;
+      background-position: 0 0, 1px 2px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    a { color: var(--oak); text-decoration: underline; text-underline-offset: 2px; }
+    a:hover { color: var(--angel); }
+
+    h1, h2, h3, h4 { font-family: var(--ff-display); font-weight: 500; color: var(--ink); letter-spacing: 0.01em; }
+    h1 { font-size: 2.6rem; letter-spacing: 0.04em; }
+    h2 { font-size: 1.8rem; margin: 0 0 0.5em; }
+    h3 { font-size: 1.25rem; margin: 0 0 0.4em; }
+    h4 { font-size: 1.05rem; margin: 0 0 0.3em; color: var(--oak); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; font-size: 0.8rem; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =============================================================
+       HEADER
+       ============================================================= */
+    header.site {
+      padding: 40px 0 20px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .angel-silhouette {
+      display: block;
+      margin: 0 auto 8px;
+      opacity: 0.85;
+    }
+    header.site .eyebrow {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--bronze);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    header.site h1 {
+      margin: 0.1em 0 0.15em;
+      font-size: 2.8rem;
+      color: var(--ink);
+    }
+    header.site .sub {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.02em;
+      margin-bottom: 8px;
+    }
+    header.site .meta {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* Ornamental divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 18px auto;
+      width: 100%;
+      max-width: 620px;
+      color: var(--stone-edge);
+    }
+    .divider .rule { flex: 1; height: 1px; background: var(--rule); opacity: 0.7; }
+    .divider .rule.inner { max-width: 60px; }
+    .divider svg { color: var(--oak-light); }
+
+    /* =============================================================
+       TABS
+       ============================================================= */
+    nav.tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px 0 28px;
+      border-bottom: 1px solid var(--rule);
+      border-top: 1px solid var(--rule);
+      margin: 12px 0 32px;
+      background: linear-gradient(180deg, rgba(216, 205, 181, 0.35), transparent);
+    }
+    nav.tabs button {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--ink-soft);
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      padding: 10px 22px;
+      margin: 6px 0 0;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    nav.tabs button:hover { color: var(--angel); }
+    nav.tabs button.active {
+      color: var(--angel);
+      border-bottom-color: var(--bronze);
+      background: rgba(250, 245, 232, 0.5);
+    }
+
+    /* =============================================================
+       PANELS
+       ============================================================= */
+    main { padding-bottom: 80px; }
+    .panel { display: none; animation: fadeIn .25s ease-out; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    .card {
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-warm);
+      position: relative;
+    }
+    /* Victorian double-rule on .framed */
+    .framed {
+      border: 1px solid var(--rule);
+      box-shadow: inset 0 0 0 6px var(--parchment-3), inset 0 0 0 7px var(--rule-soft);
+      padding: 30px 32px;
+      background: var(--parchment-2);
+    }
+
+    /* ===== Overview ===== */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .stat {
+      background: var(--parchment-3);
+      border: 1px solid var(--rule-soft);
+      border-left: 3px solid var(--bronze);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      text-align: left;
+    }
+    .stat .label {
+      font-family: var(--ff-display);
+      font-size: 0.82rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--oak);
+      margin-bottom: 4px;
+    }
+    .stat .value {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .stat .note {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-top: 3px;
+    }
+    @media (max-width: 980px) {
+      .stats-row { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 980px) {
+      .overview-grid { grid-template-columns: 1fr; }
+    }
+    .preface {
+      font-family: var(--ff-body);
+      font-size: 1.08rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+    .preface p:first-child::first-letter {
+      font-family: var(--ff-display);
+      font-size: 3.6rem;
+      float: left;
+      line-height: 0.9;
+      margin: 6px 8px 0 0;
+      color: var(--oak);
+    }
+    .preface em { color: var(--oak); font-style: italic; }
+
+    .mini-title {
+      font-family: var(--ff-display);
+      color: var(--oak);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      margin-bottom: 10px;
+    }
+
+    /* ===== Controls / Filters ===== */
+    .controls {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 980px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+    }
+    .field label {
+      display: block;
+      font-family: var(--ff-display);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      color: var(--oak);
+      margin-bottom: 4px;
+    }
+    .field input[type="text"],
+    .field input[type="search"],
+    .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--parchment-3);
+      font-family: var(--ff-body);
+      font-size: 1rem;
+      color: var(--ink);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--bronze);
+      box-shadow: 0 0 0 2px rgba(184, 157, 104, 0.25);
+    }
+    .range-row { display: flex; align-items: center; gap: 8px; font-size: 0.95rem; }
+    .range-row input[type="number"] {
+      width: 72px;
+      padding: 6px 8px;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      background: var(--parchment-3);
+      font-family: var(--ff-body);
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    .flag-chips {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .flag-chips label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--parchment-3);
+      font-size: 0.88rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .flag-chips input { accent-color: var(--bronze); }
+    .flag-chips label.active {
+      background: var(--bronze);
+      color: var(--parchment-3);
+      border-color: var(--bronze);
+    }
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 0 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toolbar-row .count {
+      font-style: italic;
+      color: var(--ink-muted);
+    }
+    .btn {
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+      padding: 7px 14px;
+      font-family: var(--ff-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .btn:hover { border-color: var(--bronze); color: var(--angel); background: var(--parchment-2); }
+    .btn-primary {
+      background: var(--oak);
+      color: var(--parchment-3);
+      border-color: var(--oak);
+    }
+    .btn-primary:hover { background: var(--angel); color: var(--parchment-3); border-color: var(--angel); }
+    .btn-ghost { background: transparent; }
+    .btn.small { padding: 4px 9px; font-size: 0.78rem; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* ===== Records table ===== */
+    .records-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.97rem;
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .records-table th {
+      background: var(--stone);
+      color: var(--ink);
+      font-family: var(--ff-display);
+      text-align: left;
+      font-weight: 600;
+      padding: 10px 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 2px solid var(--rule);
+      white-space: nowrap;
+    }
+    .records-table th:hover { background: var(--stone-dark); color: var(--parchment-3); }
+    .records-table th .sort-ind {
+      font-size: 0.7rem; opacity: 0.65; margin-left: 4px;
+    }
+    .records-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--rule-soft);
+      color: var(--ink-soft);
+      vertical-align: top;
+    }
+    .records-table tr { cursor: pointer; transition: background .12s; }
+    .records-table tr:hover td { background: rgba(184, 157, 104, 0.12); color: var(--ink); }
+    .records-table tr.pinned td { background: rgba(77, 90, 60, 0.10); }
+    .records-table tr.pinned td:first-child { border-left: 3px solid var(--moss); padding-left: 9px; }
+    .records-table .name-cell {
+      font-family: var(--ff-display);
+      color: var(--ink);
+      font-weight: 500;
+      font-size: 1.05rem;
+    }
+    .flag-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-family: var(--ff-display);
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--parchment-2);
+      border: 1px solid var(--rule);
+      color: var(--ink-muted);
+    }
+    .flag-tag.core { color: var(--moss); border-color: var(--moss-light); }
+    .flag-tag.proxy { color: var(--bronze); border-color: var(--bronze-light); background: rgba(184, 157, 104, 0.18); }
+    .flag-tag.baby { color: var(--oak); border-color: var(--oak-light); background: rgba(139, 107, 74, 0.14); }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .pagination span { color: var(--ink-muted); font-style: italic; font-size: 0.92rem; }
+
+    /* ===== Record detail drawer ===== */
+    .drawer-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(30, 37, 34, 0.55);
+      opacity: 0; pointer-events: none;
+      transition: opacity .2s;
+      z-index: 20;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      width: min(560px, 94vw);
+      background: var(--parchment-2);
+      transform: translateX(100%);
+      transition: transform .25s ease-out;
+      z-index: 21;
+      box-shadow: var(--shadow-deep);
+      overflow-y: auto;
+      border-left: 1px solid var(--rule);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer .inner { padding: 30px 32px 50px; }
+    .drawer .close {
+      position: sticky;
+      top: 10px;
+      float: right;
+      background: transparent;
+      border: 1px solid var(--rule);
+      color: var(--ink-soft);
+      font-size: 1rem;
+      line-height: 1;
+      padding: 4px 9px;
+      cursor: pointer;
+      border-radius: var(--radius);
+    }
+    .drawer .close:hover { background: var(--stone); color: var(--ink); }
+
+    .memorial-card {
+      border: 1px solid var(--rule);
+      box-shadow: inset 0 0 0 6px var(--parchment-3), inset 0 0 0 7px var(--rule-soft);
+      background: var(--parchment-2);
+      padding: 28px 30px 30px;
+      text-align: center;
+      margin: 10px 0 18px;
+      border-radius: var(--radius-lg);
+      position: relative;
+    }
+    .memorial-card .in-memoriam {
+      font-family: var(--ff-display);
+      font-style: italic;
+      color: var(--bronze);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+    }
+    .memorial-card h2 {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 500;
+      margin: 10px 0 8px;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .memorial-card .lifespan {
+      font-family: var(--ff-display);
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 1.15rem;
+    }
+    .memorial-card .age-line {
+      margin-top: 6px;
+      font-family: var(--ff-display);
+      color: var(--oak);
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .detail-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px;
+      margin-top: 10px; font-size: 0.97rem;
+    }
+    .detail-grid .k {
+      font-family: var(--ff-display);
+      color: var(--oak);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.76rem;
+      margin-bottom: 2px;
+    }
+    .detail-grid .v { color: var(--ink-soft); word-break: break-word; }
+    .raw-line {
+      margin-top: 22px;
+      padding: 12px 14px;
+      border-left: 3px solid var(--bronze);
+      background: var(--parchment-3);
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .annotation {
+      margin-top: 18px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .annotation textarea {
+      width: 100%;
+      min-height: 82px;
+      font-family: var(--ff-body);
+      font-size: 1rem;
+      padding: 10px 12px;
+      border: 1px solid var(--rule);
+      background: var(--parchment-3);
+      color: var(--ink);
+      resize: vertical;
+      border-radius: var(--radius);
+    }
+    .annotation textarea:focus { border-color: var(--bronze); outline: none; box-shadow: 0 0 0 2px rgba(184,157,104,0.25); }
+
+    .action-row {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px;
+    }
+
+    /* ===== Timeline SVG ===== */
+    .timeline-wrap {
+      position: relative;
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 8px;
+      box-shadow: var(--shadow-warm);
+    }
+    .timeline-wrap svg { width: 100%; height: 100%; display: block; }
+    .tl-bar { fill: var(--bronze); transition: fill .12s; cursor: pointer; }
+    .tl-bar:hover { fill: var(--angel); }
+    .tl-bar.selected { fill: var(--moss); }
+    .tl-axis line, .tl-axis path { stroke: var(--rule); }
+    .tl-axis text { fill: var(--ink-muted); font-family: var(--ff-body); font-size: 11px; }
+    .tl-tooltip {
+      position: absolute; pointer-events: none;
+      background: var(--angel); color: var(--parchment-3);
+      padding: 6px 10px; font-size: 0.88rem; border-radius: var(--radius);
+      font-family: var(--ff-display); letter-spacing: 0.03em;
+      transform: translate(-50%, -115%); white-space: nowrap;
+      opacity: 0; transition: opacity .1s;
+      box-shadow: var(--shadow-warm);
+      z-index: 5;
+    }
+    .tl-tooltip.show { opacity: 1; }
+
+    /* ===== The Grounds: block cards ===== */
+    .grounds-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px; margin-top: 16px;
+    }
+    .block-card {
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--moss);
+      padding: 12px 14px 14px;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .block-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-warm); }
+    .block-card.selected { border-top-color: var(--bronze); background: rgba(184,157,104,0.12); }
+    .block-card .bname {
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+    .block-card .bcount {
+      font-family: var(--ff-display);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--oak);
+    }
+    .block-card .bnames {
+      font-size: 0.85rem; color: var(--ink-muted);
+      margin-top: 6px;
+      max-height: 3.8em; overflow: hidden;
+      line-height: 1.35;
+    }
+
+    .age-hist-wrap svg { width: 100%; height: 140px; display: block; }
+    .age-hist-wrap rect { fill: var(--moss); }
+
+    /* ===== Memorial Stories ===== */
+    .stories-layout {
+      display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px;
+    }
+    @media (max-width: 1020px) { .stories-layout { grid-template-columns: 1fr; } }
+    .story-edit textarea.narrative {
+      width: 100%; min-height: 260px;
+      font-family: var(--ff-body); font-size: 1.05rem; line-height: 1.65;
+      padding: 14px 16px;
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      color: var(--ink);
+      resize: vertical;
+    }
+    .story-edit input.title {
+      width: 100%;
+      font-family: var(--ff-display);
+      font-size: 1.6rem;
+      padding: 10px 12px;
+      border: 1px solid var(--rule);
+      background: var(--parchment-3);
+      color: var(--ink);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+    .pinned-list {
+      list-style: none; padding: 0; margin: 0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .pinned-item {
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--moss);
+      padding: 12px 14px;
+      border-radius: var(--radius);
+    }
+    .pinned-item .pn-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 12px;
+    }
+    .pinned-item .pn-name {
+      font-family: var(--ff-display);
+      font-size: 1.15rem;
+      color: var(--ink);
+    }
+    .pinned-item .pn-meta {
+      font-size: 0.85rem; color: var(--ink-muted); font-style: italic;
+    }
+    .pinned-item textarea {
+      width: 100%; margin-top: 8px;
+      min-height: 44px;
+      font-family: var(--ff-body);
+      font-size: 0.95rem;
+      padding: 7px 9px;
+      border: 1px solid var(--rule);
+      background: var(--parchment-2);
+      border-radius: var(--radius);
+      resize: vertical;
+      color: var(--ink-soft);
+    }
+    .pinned-item .pn-actions {
+      display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;
+    }
+    .empty-note {
+      font-family: var(--ff-display); font-style: italic;
+      color: var(--ink-muted);
+      padding: 18px 4px;
+      text-align: center;
+      border: 1px dashed var(--rule);
+      border-radius: var(--radius);
+    }
+
+    .story-preview {
+      background: var(--parchment-2);
+      border: 1px solid var(--rule);
+      padding: 26px 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-warm);
+    }
+    .story-preview h2 {
+      margin-top: 0;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+    .story-preview .narr {
+      margin: 14px 0 20px;
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+    .story-preview .memorial-entry {
+      border-top: 1px solid var(--rule-soft);
+      padding: 14px 0;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .story-preview .memorial-entry:last-child { border-bottom: 1px solid var(--rule-soft); }
+    .story-preview .me-left .nm {
+      font-family: var(--ff-display);
+      font-size: 1.25rem;
+      color: var(--ink);
+    }
+    .story-preview .me-left .ls {
+      font-style: italic; color: var(--ink-soft); margin-top: 2px;
+    }
+    .story-preview .me-left .bl {
+      font-size: 0.85rem; color: var(--ink-muted); margin-top: 4px;
+    }
+    .story-preview .me-right .note {
+      font-style: italic; color: var(--ink-soft); font-size: 0.98rem;
+    }
+    .story-preview .me-right .raw {
+      margin-top: 8px; font-family: 'Courier New', monospace; font-size: 0.8rem; color: var(--ink-muted);
+    }
+
+    /* ===== footer ===== */
+    footer.site {
+      border-top: 1px solid var(--rule);
+      margin-top: 40px;
+      padding: 22px 0 30px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-style: italic;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    footer.site a { color: var(--bronze); }
+
+    /* =============================================================
+       Glossary / term tooltips
+       ============================================================= */
+    .term {
+      border-bottom: 1px dotted var(--bronze);
+      cursor: help;
+      color: inherit;
+      padding-bottom: 0;
+      position: relative;
+      white-space: nowrap;
+    }
+    .term::after {
+      content: "\00a0\24D8"; /* circled info glyph after a nbsp */
+      font-size: 0.72em;
+      color: var(--bronze);
+      vertical-align: 0.08em;
+      letter-spacing: 0;
+    }
+    .term:hover, .term:focus {
+      color: var(--angel);
+      border-bottom-color: var(--angel);
+      outline: none;
+    }
+    /* Allow flag-tag and similar chips to carry data-tip without adding the glyph */
+    .tip-silent {
+      cursor: help;
+    }
+    .tip-silent:hover { filter: brightness(0.95); }
+
+    #globalTooltip {
+      position: fixed;
+      z-index: 1000;
+      max-width: 320px;
+      background: var(--angel);
+      color: var(--parchment-3);
+      padding: 10px 12px;
+      font-family: var(--ff-body);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-deep);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-2px);
+      transition: opacity .12s ease-out, transform .12s ease-out;
+      border: 1px solid var(--bronze);
+    }
+    #globalTooltip.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #globalTooltip .tip-title {
+      font-family: var(--ff-display);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.74rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    #globalTooltip .tip-body { font-style: normal; }
+
+    /* Glossary details panel on the Overview tab */
+    .glossary {
+      background: var(--parchment-3);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--moss);
+      border-radius: var(--radius);
+      padding: 0;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    .glossary > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 18px;
+      font-family: var(--ff-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      display: flex; align-items: center; justify-content: space-between;
+      user-select: none;
+    }
+    .glossary > summary::-webkit-details-marker { display: none; }
+    .glossary > summary::after {
+      content: "▸";
+      color: var(--bronze);
+      transition: transform .15s;
+      font-size: 0.9rem;
+    }
+    .glossary[open] > summary::after { transform: rotate(90deg); }
+    .glossary > summary:hover { color: var(--angel); }
+    .glossary .gloss-body {
+      padding: 4px 20px 18px;
+      border-top: 1px solid var(--rule-soft);
+    }
+    .glossary dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      column-gap: 18px;
+      row-gap: 10px;
+      font-size: 0.97rem;
+    }
+    @media (max-width: 640px) {
+      .glossary dl { grid-template-columns: 1fr; row-gap: 4px; }
+      .glossary dd { margin: 0 0 8px; }
+    }
+    .glossary dt {
+      font-family: var(--ff-display);
+      color: var(--oak);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+    .glossary dd {
+      margin: 0;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .glossary dd em { color: var(--oak); font-style: italic; }
+    .glossary .gloss-intro {
+      font-style: italic;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+      font-size: 0.95rem;
+    }
+
+    /* =============================================================
+       Print: export story as a printable memorial sheet
+       ============================================================= */
+    @media print {
+      body { background: #fff; color: #000; }
+      body::before { display: none; }
+      nav.tabs, .controls, .toolbar-row, .pagination, .drawer, .drawer-backdrop,
+      .story-edit, .pinned-list-wrap, #tab-overview, #tab-browse, #tab-timeline,
+      #tab-grounds, header.site nav, .print-hide { display: none !important; }
+      #tab-stories { display: block !important; }
+      .stories-layout { grid-template-columns: 1fr; }
+      .story-preview { border: none; box-shadow: none; padding: 0; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="site">
+      <!-- Stylized Black-Angel silhouette; not an exact likeness of the Feldevert monument -->
+      <svg class="angel-silhouette" width="52" height="66" viewBox="0 0 52 66" aria-hidden="true">
+        <g fill="#1e2522">
+          <!-- halo -->
+          <circle cx="26" cy="10" r="4.2" fill="none" stroke="#1e2522" stroke-width="1"/>
+          <!-- head -->
+          <circle cx="26" cy="12" r="3"/>
+          <!-- robe / body -->
+          <path d="M26 15 C22 15 19 18 19 22 L15 52 C15 54 17 55 19 55 L33 55 C35 55 37 54 37 52 L33 22 C33 18 30 15 26 15 Z"/>
+          <!-- left wing -->
+          <path d="M19 22 C10 22 4 30 3 42 C9 38 14 36 18 36 Z"/>
+          <!-- right wing -->
+          <path d="M33 22 C42 22 48 30 49 42 C43 38 38 36 34 36 Z"/>
+          <!-- pedestal -->
+          <rect x="13" y="55" width="26" height="4"/>
+          <rect x="10" y="59" width="32" height="5"/>
+        </g>
+      </svg>
+      <div class="eyebrow">Oakland Cemetery · Iowa City, Iowa · est. 1843</div>
+      <h1>Oakland Cemetery Database</h1>
+      <div class="sub">Children interred between 1900 and 2000</div>
+      <div class="meta">From transcriptions compiled by the Johnson County Genealogical Volunteers (interment.net)</div>
+      <div class="divider" aria-hidden="true">
+        <span class="rule"></span>
+        <svg width="40" height="22" viewBox="0 0 40 22" aria-hidden="true">
+          <!-- oak leaf -->
+          <g fill="currentColor">
+            <path d="M20 1 C15 3 11 6 9 10 C5 9 2 11 2 14 C5 15 7 16 9 17 C11 19 15 21 20 21 C25 21 29 19 31 17 C33 16 35 15 38 14 C38 11 35 9 31 10 C29 6 25 3 20 1 Z M20 3 L20 20"/>
+          </g>
+        </svg>
+        <span class="rule"></span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="overview" role="tab">Overview</button>
+      <button data-tab="browse" role="tab">Browse &amp; Search</button>
+      <button data-tab="timeline" role="tab">Timeline</button>
+      <button data-tab="grounds" role="tab">The Grounds</button>
+      
+    </nav>
+
+    <main>
+      <!-- ======================= OVERVIEW ======================= -->
+      <section id="tab-overview" class="panel active">
+        <div class="stats-row" id="statsRow"></div>
+
+        <div class="overview-grid">
+          <div class="card framed">
+            <div class="preface">
+              <p>This archive remembers the <em><span id="prefaceCount">0</span> children</em> whose burial records at Oakland Cemetery in Iowa City, Iowa indicate they died between 1900 and 2000 at ages greater than one year and less than thirteen. Every entry here is drawn from a single published record line in the cemetery's transcribed register, shown in full at the foot of each memorial.</p>
+              <p>Most of these children lived in a world before pediatric antibiotics, before routine vaccination, before the Salk vaccine of 1955. A few lived into the latter half of the twentieth century; several were <span class="term" data-tip-title="Deeded Body Program" data-tip="Anatomical donors — adults and children whose bodies were willed to the University of Iowa Carver College of Medicine for medical teaching and research. After study, remains are cremated and interred at Oakland in a dedicated section. On these ledger lines you'll see &quot;Deeded Body Program&quot; where a plot owner would normally appear.">Deeded Body Program</span> interments at the University of Iowa Carver College of Medicine.</p>
+              <p class="print-hide" style="margin-top: 16px; font-size: 0.95rem;">Use <em>Browse &amp; Search</em> to open any record. Pin the ones that move you to remember them. Hover any <span class="term" data-tip-title="Dotted-underlined terms" data-tip="Words with a dotted underline and a small ⓘ are archive jargon — hover or tap them for a plain-English explanation. The full glossary is below.">underlined term</span> for an explanation.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="mini-title">Ages at death</div>
+            <div class="age-hist-wrap"><svg id="ageHist" viewBox="0 0 400 140" preserveAspectRatio="none"></svg></div>
+            <div style="margin-top: 6px; font-size: 0.82rem; color: var(--ink-muted); font-style: italic; text-align:center;">Each bar is a one-year age bucket; rightmost is 12–13.</div>
+
+            <div class="mini-title" style="margin-top: 24px;">Deaths by decade</div>
+            <div><svg id="decadeChart" viewBox="0 0 400 120" preserveAspectRatio="none" style="width:100%;"></svg></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <div class="mini-title">About Oakland Cemetery</div>
+          <p style="margin:0 0 8px;">Oakland Cemetery was established in 1843, four years after the founding of Iowa City. Roughly 40 acres of rolling ground on the city's north side, it holds Iowa settlers, Civil War veterans, four Iowa governors, University of Iowa faculty, and thousands of ordinary Iowans. The grounds are known for their mature oak canopy and for the Teresa Feldevert Monument — the "Black Angel," an eight-and-a-half-foot bronze sculpture installed in 1913 that slowly oxidized from gold to its now-familiar dark patina. The cemetery keeps public records for genealogical inquiry; this page is a small reorganization of those records.</p>
+        </div>
+
+        <details class="glossary" open>
+          <summary>How to read this archive</summary>
+          <div class="gloss-body">
+            <p class="gloss-intro">A few of the terms below — especially <em>burial proxy</em> and <em>age source</em> — are specific to how this archive was assembled. They appear throughout the pages with dotted underlines; hover or tap any one for a short explanation.</p>
+            <dl>
+              <dt>Core match</dt>
+              <dd>A record with an explicit death date between 1900 and 2000 <em>and</em> a usable age (either stated in the record or computed from birth and death years). These are the strongest matches.</dd>
+
+              <dt>Burial proxy</dt>
+              <dd>A record with no death date recorded, but a burial date between 1900 and 2000. Because burial generally follows death within days, the burial year is used as a stand-in — a <em>proxy</em> — for the death year. The age is taken from the record if stated, or computed from birth and burial years where possible. Treat these as close approximations.</dd>
+
+
+
+              <dt>Age source</dt>
+              <dd>How this archive arrived at the age shown. One of: <em>stated in record</em> (the ledger's own "Age:" field); <em>computed from birth &amp; death years</em>; <em>computed from birth &amp; burial years</em> (when death year is missing); or <em>unknown</em> (for Baby / Infant records).</dd>
+
+              <dt>Block / Lot / Space</dt>
+              <dd>Oakland's grid for locating a grave. A <em>block</em> is a named section of the cemetery (for example, <em>JKC</em> or <em>PJJ</em>); a <em>lot</em> is a family-sized plot within a block; a <em>space</em> is an individual gravesite within that lot. Together they pinpoint where on the grounds the child is buried.</dd>
+
+              <dt>Plot owner</dt>
+              <dd>The name the cemetery has on file as the lot's owner — usually the parent or a relative who purchased the plot. This is not the deceased; it is how family ties can sometimes be traced in the record.</dd>
+
+              <dt>Deeded Body Program</dt>
+              <dd>Anatomical donors — people who willed their bodies to the University of Iowa Carver College of Medicine for teaching and research. After study, remains are cremated and interred at Oakland in a dedicated section. The "owner" field on these lines names the program rather than a family.</dd>
+
+              
+
+              <dt>Estimated date (<em>*</em>)</dt>
+              <dd>An asterisk on a date in the source record — e.g. <em>1912*</em> — indicates the transcribers estimated that date because the original record was partial or damaged. The asterisk is preserved here.</dd>
+            </dl>
+          </div>
+        </details>
+      </section>
+
+      <!-- ======================= BROWSE ======================= -->
+      <section id="tab-browse" class="panel">
+        <div class="card">
+          <div class="controls">
+            <div class="field">
+              <label for="searchInput">Search by name</label>
+              <input id="searchInput" type="search" placeholder="e.g. Abbott, or a first name" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label>Year of death/burial</label>
+              <div class="range-row">
+                <input id="yearMin" type="number" min="1900" max="2000" value="1900" />
+                <span>to</span>
+                <input id="yearMax" type="number" min="1900" max="2000" value="2000" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Age (years)</label>
+              <div class="range-row">
+                <input id="ageMin" type="number" min="1" max="13" step="0.5" value="1" />
+                <span>to</span>
+                <input id="ageMax" type="number" min="1" max="13" step="0.5" value="13" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Block</label>
+              <select id="blockSelect"><option value="">— all blocks —</option></select>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom: 6px;">
+            <label>Record type <span class="term" data-tip-title="Record type" data-tip="Every record in this archive falls into one of two groups, depending on how confident the match to our 1900–2000, ages 1–12 window is. Toggle each bucket on or off to narrow the results. See the glossary on the Overview tab for details.">what are these?</span></label>
+            <div class="flag-chips" id="flagChips">
+              <label data-flag="Core match" data-tip-title="Core match" data-tip="Explicit death date in 1900–2000 AND a usable age. The strongest class of match — either the age is stated in the record or it's computed from birth and death years."><input type="checkbox" checked data-flag="Core match" /> Core match</label>
+              <label data-flag="Burial proxy" data-tip-title="Burial proxy" data-tip="No death date in the record, but burial occurred between 1900 and 2000. Because burial follows death within days, the burial year stands in for the death year — hence &quot;proxy.&quot; Age is stated, or computed from birth and burial years."><input type="checkbox" checked data-flag="Burial proxy" /> Burial proxy</label>
+
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="count" id="resultCount">—</div>
+            <div>
+              <button class="btn small" id="clearFilters">Reset filters</button>
+              <button class="btn small" id="exportCsv">Export CSV</button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="records-table" id="recordsTable">
+              <thead>
+                <tr>
+                  <th data-sort="name">Name</th>
+                  <th data-sort="filter_year_used">Year</th>
+                  <th data-sort="filter_age_used">Age</th>
+                  <th data-sort="block" data-tip-title="Block · Lot · Space" data-tip="Oakland's way of locating a grave. Block is a named section of the cemetery; lot is a family-sized plot; space is one gravesite within a lot.">Block · Lot · Space</th>
+                  <th data-sort="filter_flag" data-tip-title="Record type flag" data-tip="Which bucket the record falls into: Core match (explicit death date + age) or Burial proxy (burial used in place of death date).">Flag</th>
+                  <th style="width: 56px;"></th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="pagination">
+            <button class="btn small" id="prevPage">← Previous</button>
+            <span id="pageInfo">—</span>
+            <button class="btn small" id="nextPage">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= TIMELINE ======================= -->
+      <section id="tab-timeline" class="panel">
+        <div class="card">
+          <h3 style="margin-bottom:4px;">Children's deaths by year, 1900–2000</h3>
+          <p style="margin-top:0; color: var(--ink-muted); font-style: italic;">Click any bar to see the names recorded that year.</p>
+          <div class="timeline-wrap">
+            <svg id="timelineSvg" viewBox="0 0 1000 320" preserveAspectRatio="none" style="height: 360px;"></svg>
+            <div class="tl-tooltip" id="tlTooltip">—</div>
+          </div>
+          <div class="toolbar-row" style="margin-top: 10px;">
+            <div class="count" id="yearCount">All years shown</div>
+            <button class="btn small" id="clearYear">Show all years</button>
+          </div>
+          <div id="yearList" style="margin-top: 8px;"></div>
+        </div>
+      </section>
+
+      <!-- ======================= GROUNDS ======================= -->
+      <section id="tab-grounds" class="panel">
+        <div class="card">
+          <h3 style="margin-bottom:4px;">The Grounds</h3>
+          <p style="margin-top:0; color: var(--ink-muted); font-style: italic;">Oakland Cemetery's sections and blocks. Click any block to see who is buried there.</p>
+          <div class="grounds-grid" id="groundsGrid"></div>
+          <div id="blockDetail" style="margin-top: 24px;"></div>
+        </div>
+      </section>
+
+      
+    </main>
+
+    <footer class="site">
+      Burial transcriptions courtesy of Johnson County Genealogical Volunteers, published at
+      <a href="https://www.interment.net/data/us/ia/johnson/oakland-cemetery/index.htm" target="_blank" rel="noopener">interment.net/data/us/ia/johnson/oakland-cemetery</a>.<br />
+      This archive is a respectful reorganization of public cemetery records for memorial and historical purposes.
+    </footer>
+  </div>
+
+  <!-- Record detail drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="inner" id="drawerInner"></div>
+  </aside>
+
+  <!-- Shared tooltip for jargon terms -->
+  <div id="globalTooltip" role="tooltip" aria-hidden="true">
+    <div class="tip-title"></div>
+    <div class="tip-body"></div>
+  </div>
+
+  <script>
+    // ===========================================================
+    //   DATA (injected at build time)
+    // ===========================================================
+    const RECORDS = [{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":2.0,"filter_year_used":1986.0,"name":"ALBRIGHT, Lorna M.","last_name":"ALBRIGHT","first_name":"Lorna M.","sex":"","birth_raw":"1984-06-29","death_raw":"1986-12-03","burial_raw":"1987-06-05","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-a.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-a.htm","raw":"ALBRIGHT, Lorna M., b. 1984-06-29, d. 1986-12-03, bur. 1987-06-05, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":8.0,"filter_year_used":1936.0,"name":"ANDERSON, Joseph (Joe) G.","last_name":"ANDERSON","first_name":"Joseph (Joe) G.","sex":"","birth_raw":"1928-09-16","death_raw":"1936-01-12","burial_raw":"1936-01-15","age_raw":"8","age_years":"8.0","block":"B25","lot":"5","space":"8","section":"","owner_note":"J.C. Miller","source_page":"records-a.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-a.htm","raw":"ANDERSON, Joseph (Joe) G., b. 1928-09-16, d. 1936-01-12, Age: 8, bur. 1936-01-15, Block: B25, Lot: 5, Space: 8, J.C. Miller"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":12.0,"filter_year_used":1903.0,"name":"APPLEGATE, Alfred R.","last_name":"APPLEGATE","first_name":"Alfred R.","sex":"","birth_raw":"1891-01-13","death_raw":"1903-11-04","burial_raw":"","age_raw":"12","age_years":"12.0","block":"B11","lot":"46W","space":"1","section":"","owner_note":"Thomas T. Applegate","source_page":"records-a.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-a.htm","raw":"APPLEGATE, Alfred R., b. 1891-01-13, d. 1903-11-04, Age: 12, Block: B11, Lot: 46W, Space: 1, Thomas T. Applegate"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1921.0,"name":"BALL, Margaret C.","last_name":"BALL","first_name":"Margaret C.","sex":"","birth_raw":"1915-10-12","death_raw":"1921-08-03","burial_raw":"","age_raw":"6","age_years":"6.0","block":"B24","lot":"27","space":"7","section":"","owner_note":"George W. Ball | Jr","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BALL, Margaret C., b. 1915-10-12, d. 1921-08-03, Age: 6, Block: B24, Lot: 27, Space: 7, George W. Ball, Jr"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":12.0,"filter_year_used":1937.0,"name":"BARCLAY, Earl Jay","last_name":"BARCLAY","first_name":"Earl Jay","sex":"","birth_raw":"1925-04-12","death_raw":"","burial_raw":"1937-09-27","age_raw":"","age_years":"","block":"B20","lot":"157","space":"1","section":"","owner_note":"Earl Jay Barclay","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BARCLAY, Earl Jay, b. 1925-04-12, bur. 1937-09-27, Block: B20, Lot: 157, Space: 1, Earl Jay Barclay"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1918.0,"name":"BARNETT OR BURNETT, Arlo","last_name":"BARNETT OR BURNETT","first_name":"Arlo","sex":"","birth_raw":"1914","death_raw":"1918-12-17","burial_raw":"1918","age_raw":"4","age_years":"4.0","block":"B21","lot":"9","space":"2","section":"","owner_note":"C.A. Burnett","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BARNETT OR BURNETT, Arlo, b. 1914, d. 1918-12-17, Age: 4, bur. 1918, Block: B21, Lot: 9, Space: 2, C.A. Burnett"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":8.0,"filter_year_used":1927.0,"name":"BECK, Betty V.","last_name":"BECK","first_name":"Betty V.","sex":"","birth_raw":"1919-11-03","death_raw":"1927-01-22","burial_raw":"1927-01-25","age_raw":"","age_years":"","block":"B11","lot":"12E","space":"1","section":"","owner_note":"Clarence E. Beck","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BECK, Betty V., b. 1919-11-03, d. 1927-01-22, bur. 1927-01-25, Block: B11, Lot: 12E, Space: 1, Clarence E. Beck"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":7.0,"filter_year_used":1904.0,"name":"BELL, Pauline","last_name":"BELL","first_name":"Pauline","sex":"","birth_raw":"1904-05-10","death_raw":"1904-05-10","burial_raw":"","age_raw":"7","age_years":"7.0","block":"B8","lot":"71","space":"4","section":"","owner_note":"Mrs. Jessie E. Bell","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BELL, Pauline, b. 1904-05-10, d. 1904-05-10, Age: 7, Block: B8, Lot: 71, Space: 4, Mrs. Jessie E. Bell"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1927.0,"name":"BENDA, Arlene A.","last_name":"BENDA","first_name":"Arlene A.","sex":"","birth_raw":"1923","death_raw":"1927-09-15","burial_raw":"1927-09-17","age_raw":"4","age_years":"4.0","block":"B23","lot":"37N","space":"3","section":"","owner_note":"Evelyn Benda Putnam","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BENDA, Arlene A., b. 1923, d. 1927-09-15, Age: 4, bur. 1927-09-17, Block: B23, Lot: 37N, Space: 3, Evelyn Benda Putnam"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":1.25,"filter_year_used":1968.0,"name":"BERTELLI, Shana (Infant)","last_name":"BERTELLI","first_name":"Shana (Infant)","sex":"","birth_raw":"1966-10-12","death_raw":"1968-01-18","burial_raw":"1968-01-20","age_raw":"15mo","age_years":"1.25","block":"B18","lot":"11","space":"2","section":"","owner_note":"Phyllis M. & Shelley Tague & Stepank","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BERTELLI, Shana (Infant), b. 1966-10-12, d. 1968-01-18, Age: 15mo, bur. 1968-01-20, Block: B18, Lot: 11, Space: 2, Phyllis M. & Shelley Tague & Stepank"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":1.25,"filter_year_used":1903.0,"name":"BIGGS, W.M. Child","last_name":"BIGGS","first_name":"W.M. Child","sex":"Male","birth_raw":"","death_raw":"1903-01-26","burial_raw":"","age_raw":"15 months","age_years":"1.25","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BIGGS, W.M. Child, Male, d. 1903-01-26, Age: 15 months, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":12.0,"filter_year_used":1910.0,"name":"BLACKMAN, Nelle","last_name":"BLACKMAN","first_name":"Nelle","sex":"","birth_raw":"","death_raw":"1910-05-01","burial_raw":"","age_raw":"12","age_years":"12.0","block":"B10","lot":"205","space":"6","section":"","owner_note":"S.J. Faust","source_page":"records-ba-bl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ba-bl.htm","raw":"BLACKMAN, Nelle, d. 1910-05-01, Age: 12, Block: B10, Lot: 205, Space: 6, S.J. Faust"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":7.0,"filter_year_used":1916.0,"name":"BOSS, Harold J.","last_name":"BOSS","first_name":"Harold J.","sex":"","birth_raw":"1909-02-21","death_raw":"1916-10-12","burial_raw":"","age_raw":"7","age_years":"7.0","block":"B26","lot":"9","space":"4","section":"","owner_note":"Herbert Boss","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BOSS, Harold J., b. 1909-02-21, d. 1916-10-12, Age: 7, Block: B26, Lot: 9, Space: 4, Herbert Boss"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1904.0,"name":"BOWDEN, Lena","last_name":"BOWDEN","first_name":"Lena","sex":"","birth_raw":"","death_raw":"1904-09-24","burial_raw":"","age_raw":"2","age_years":"2.0","block":"B9","lot":"89W","space":"3","section":"","owner_note":"Charles Bowden","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BOWDEN, Lena, d. 1904-09-24, Age: 2, Block: B9, Lot: 89W, Space: 3, Charles Bowden"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":7.0,"filter_year_used":1964.0,"name":"BOYNTON, Alison Marie","last_name":"BOYNTON","first_name":"Alison Marie","sex":"","birth_raw":"1956-12-20","death_raw":"1964-01-05","burial_raw":"1964-01-07","age_raw":"7","age_years":"7.0","block":"GLENVW","lot":"84","space":"1","section":"","owner_note":"Robert P. Boynton","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BOYNTON, Alison Marie, b. 1956-12-20, d. 1964-01-05, Age: 7, bur. 1964-01-07, Block: GLENVW, Lot: 84, Space: 1, Robert P. Boynton"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":2.0,"filter_year_used":1938.0,"name":"BREAM, Donald","last_name":"BREAM","first_name":"Donald","sex":"","birth_raw":"1936","death_raw":"","burial_raw":"1938-02-11","age_raw":"","age_years":"","block":"B20","lot":"121","space":"","section":"","owner_note":"Clerence Bream","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BREAM, Donald, b. 1936, bur. 1938-02-11, Block: B20, Lot: 121, Clerence Bream"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1920.0,"name":"BREECE, Freddie J.","last_name":"BREECE","first_name":"Freddie J.","sex":"","birth_raw":"1910-06-12","death_raw":"1920-02-15","burial_raw":"","age_raw":"10","age_years":"10.0","block":"B28","lot":"21","space":"1","section":"","owner_note":"Fred J. Breece","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BREECE, Freddie J., b. 1910-06-12, d. 1920-02-15, Age: 10, Block: B28, Lot: 21, Space: 1, Fred J. Breece"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1909.0,"name":"BREENE, John Andrew","last_name":"BREENE","first_name":"John Andrew","sex":"","birth_raw":"1905-06-05","death_raw":"1909-08-04","burial_raw":"1909","age_raw":"","age_years":"","block":"B16","lot":"16","space":"4","section":"","owner_note":"F.T. Breene","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BREENE, John Andrew, b. 1905-06-05, d. 1909-08-04, bur. 1909, Block: B16, Lot: 16, Space: 4, F.T. Breene"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":5.0,"filter_year_used":1901.0,"name":"BRIGHT OR SMITH, Earl","last_name":"BRIGHT OR SMITH","first_name":"Earl","sex":"","birth_raw":"1896","death_raw":"1901-04-13","burial_raw":"","age_raw":"5","age_years":"5.0","block":"B11","lot":"27S","space":"5","section":"","owner_note":"Wm M. Bright","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BRIGHT OR SMITH, Earl, b. 1896, d. 1901-04-13, Age: 5, Block: B11, Lot: 27S, Space: 5, Wm M. Bright"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1904.0,"name":"BROOKE, Helen Lavern","last_name":"BROOKE","first_name":"Helen Lavern","sex":"","birth_raw":"1902-12-04","death_raw":"1904-01-19","burial_raw":"","age_raw":"2","age_years":"2.0","block":"B26","lot":"38S","space":"2","section":"","owner_note":"J.H. Brooke","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BROOKE, Helen Lavern, b. 1902-12-04, d. 1904-01-19, Age: 2, Block: B26, Lot: 38S, Space: 2, J.H. Brooke"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":6.0,"filter_year_used":1903.0,"name":"BROWN, Dorothy","last_name":"BROWN","first_name":"Dorothy","sex":"","birth_raw":"1897","death_raw":"1903","burial_raw":"","age_raw":"","age_years":"","block":"B10","lot":"149E","space":"2","section":"","owner_note":"Jane Brown","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BROWN, Dorothy, b. 1897, d. 1903, Block: B10, Lot: 149E, Space: 2, Jane Brown"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":11.0,"filter_year_used":1922.0,"name":"BUCHMAYER, Berniece Anna","last_name":"BUCHMAYER","first_name":"Berniece Anna","sex":"","birth_raw":"","death_raw":"","burial_raw":"1922-12-25","age_raw":"11","age_years":"11.0","block":"B29","lot":"13","space":"3","section":"","owner_note":"Joseph and Neva Buchmayer","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BUCHMAYER, Berniece Anna, Age: 11, bur. 1922-12-25, Block: B29, Lot: 13, Space: 3, Joseph and Neva Buchmayer"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1922.0,"name":"BULECHEK MOUNT, Barbara Jane","last_name":"BULECHEK MOUNT","first_name":"Barbara Jane","sex":"","birth_raw":"1920","death_raw":"","burial_raw":"1922-03-15","age_raw":"2","age_years":"2.0","block":"B27","lot":"26","space":"2","section":"","owner_note":"John Bulechek","source_page":"records-bo-bz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-bo-bz.htm","raw":"BULECHEK MOUNT, Barbara Jane, b. 1920, Age: 2, bur. 1922-03-15, Block: B27, Lot: 26, Space: 2, John Bulechek"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":12.0,"filter_year_used":1922.0,"name":"CHALFANT, Marie Roxanna","last_name":"CHALFANT","first_name":"Marie Roxanna","sex":"Female","birth_raw":"","death_raw":"","burial_raw":"1922-03-26","age_raw":"12","age_years":"12.0","block":"B12","lot":"55N","space":"3","section":"","owner_note":"Roxie Chalfant","source_page":"records-ca-cl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ca-cl.htm","raw":"CHALFANT, Marie Roxanna, Female, Age: 12, bur. 1922-03-26, Block: B12, Lot: 55N, Space: 3, Roxie Chalfant"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":3.0,"filter_year_used":1971.0,"name":"CHAMBERS, Christopher","last_name":"CHAMBERS","first_name":"Christopher","sex":"","birth_raw":"1968","death_raw":"1971-04-14","burial_raw":"1972-05-22","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-ca-cl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ca-cl.htm","raw":"CHAMBERS, Christopher, b. 1968, d. 1971-04-14, bur. 1972-05-22, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":6.0,"filter_year_used":1913.0,"name":"CIFFEN, Linwood","last_name":"CIFFEN","first_name":"Linwood","sex":"","birth_raw":"1907-09-17","death_raw":"1913-07-09","burial_raw":"","age_raw":"","age_years":"","block":"B14","lot":"24","space":"3","section":"","owner_note":"W.T. Wilantt","source_page":"records-ca-cl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ca-cl.htm","raw":"CIFFEN, Linwood, b. 1907-09-17, d. 1913-07-09, Block: B14, Lot: 24, Space: 3, W.T. Wilantt"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":10.0,"filter_year_used":1900.0,"name":"COURTNEY, Alice Smith","last_name":"COURTNEY","first_name":"Alice Smith","sex":"","birth_raw":"1890-05-16","death_raw":"1900-03-27","burial_raw":"1900","age_raw":"","age_years":"","block":"B10","lot":"138SW","space":"1","section":"","owner_note":"John Sr. Courtney","source_page":"records-co-cu.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-co-cu.htm","raw":"COURTNEY, Alice Smith, b. 1890-05-16, d. 1900-03-27, bur. 1900, Block: B10, Lot: 138SW, Space: 1, John Sr. Courtney"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":4.0,"filter_year_used":1952.0,"name":"COX, Darvin or Darwin Paul","last_name":"COX","first_name":"Darvin or Darwin Paul","sex":"","birth_raw":"1948","death_raw":"","burial_raw":"1952-06-14","age_raw":"","age_years":"","block":"FERNLND","lot":"94","space":"1","section":"","owner_note":"Mrs. Charles Messner","source_page":"records-co-cu.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-co-cu.htm","raw":"COX, Darvin or Darwin Paul, b. 1948, bur. 1952-06-14, Block: FERNLND, Lot: 94, Space: 1, Mrs. Charles Messner"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":3.0,"filter_year_used":1994.0,"name":"DE HEER, Elizabeth A.","last_name":"DE HEER","first_name":"Elizabeth A.","sex":"","birth_raw":"1991-01-13","death_raw":"1994-11-19","burial_raw":"1995-08-30","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-d.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-d.htm","raw":"DE HEER, Elizabeth A., b. 1991-01-13, d. 1994-11-19, bur. 1995-08-30, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":11.0,"filter_year_used":1968.0,"name":"DEXTER, John","last_name":"DEXTER","first_name":"John","sex":"","birth_raw":"1957-03-11","death_raw":"1968-08-22","burial_raw":"1970-06-02","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-d.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-d.htm","raw":"DEXTER, John, b. 1957-03-11, d. 1968-08-22, bur. 1970-06-02, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":5.0,"filter_year_used":1909.0,"name":"DOLEZAL, Ervin C","last_name":"DOLEZAL","first_name":"Ervin C","sex":"","birth_raw":"1904","death_raw":"1909-11-06","burial_raw":"","age_raw":"5y","age_years":"5.0","block":"B11","lot":"72","space":"4","section":"","owner_note":"Frank Dolezal","source_page":"records-d.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-d.htm","raw":"DOLEZAL, Ervin C, b. 1904, d. 1909-11-06, Age: 5y, Block: B11, Lot: 72, Space: 4, Frank Dolezal"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":9.0,"filter_year_used":1956.0,"name":"DRYER, Sue Ellen","last_name":"DRYER","first_name":"Sue Ellen","sex":"","birth_raw":"1947","death_raw":"","burial_raw":"1956-05-14","age_raw":"","age_years":"","block":"PR HILL","lot":"360","space":"1","section":"","owner_note":"R.L. Dryer","source_page":"records-d.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-d.htm","raw":"DRYER, Sue Ellen, b. 1947, bur. 1956-05-14, Block: PR HILL, Lot: 360, Space: 1, R.L. Dryer"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1903.0,"name":"EPSTEINE, Bernard","last_name":"EPSTEINE","first_name":"Bernard","sex":"","birth_raw":"","death_raw":"1903-06-04","burial_raw":"","age_raw":"10","age_years":"10.0","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-e-f.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-e-f.htm","raw":"EPSTEINE, Bernard, d. 1903-06-04, Age: 10, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1903.0,"name":"FIALA, Florence","last_name":"FIALA","first_name":"Florence","sex":"","birth_raw":"","death_raw":"1903-12-02","burial_raw":"","age_raw":"2","age_years":"2.0","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-e-f.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-e-f.htm","raw":"FIALA, Florence, d. 1903-12-02, Age: 2, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":12.0,"filter_year_used":1941.0,"name":"FLEMING OR LUETHEY, Vernon N.","last_name":"FLEMING OR LUETHEY","first_name":"Vernon N.","sex":"","birth_raw":"1929-01-19","death_raw":"1941-05-30","burial_raw":"1941","age_raw":"12","age_years":"12.0","block":"B21","lot":"3","space":"1","section":"","owner_note":"Arthur C. Luethey","source_page":"records-e-f.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-e-f.htm","raw":"FLEMING OR LUETHEY, Vernon N., b. 1929-01-19, d. 1941-05-30, Age: 12, bur. 1941, Block: B21, Lot: 3, Space: 1, Arthur C. Luethey"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":11.0,"filter_year_used":1912.0,"name":"FOUT, Clara G.","last_name":"FOUT","first_name":"Clara G.","sex":"","birth_raw":"1901-04-07","death_raw":"1912-01-23","burial_raw":"1912","age_raw":"","age_years":"","block":"B16","lot":"47","space":"3","section":"","owner_note":"Abe Fout","source_page":"records-e-f.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-e-f.htm","raw":"FOUT, Clara G., b. 1901-04-07, d. 1912-01-23, bur. 1912, Block: B16, Lot: 47, Space: 3, Abe Fout"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":9.0,"filter_year_used":1907.0,"name":"FOUT, Harry C.","last_name":"FOUT","first_name":"Harry C.","sex":"","birth_raw":"1898-08-23","death_raw":"","burial_raw":"1907-12-26","age_raw":"","age_years":"","block":"B16","lot":"47","space":"1","section":"","owner_note":"Abe Fout","source_page":"records-e-f.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-e-f.htm","raw":"FOUT, Harry C., b. 1898-08-23, bur. 1907-12-26, Block: B16, Lot: 47, Space: 1, Abe Fout"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":5.0,"filter_year_used":1903.0,"name":"FRACKER, Waldo K.","last_name":"FRACKER","first_name":"Waldo K.","sex":"","birth_raw":"1898","death_raw":"1903","burial_raw":"","age_raw":"","age_years":"","block":"B10","lot":"115","space":"4","section":"","owner_note":"E.G. Fracker","source_page":"records-e-f.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-e-f.htm","raw":"FRACKER, Waldo K., b. 1898, d. 1903, Block: B10, Lot: 115, Space: 4, E.G. Fracker"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":7.0,"filter_year_used":2000.0,"name":"GASTON, Alexandria H.","last_name":"GASTON","first_name":"Alexandria H.","sex":"","birth_raw":"1992-11-14","death_raw":"2000-07-24","burial_raw":"2000-07-28","age_raw":"7","age_years":"7.0","block":"VALLEYV","lot":"24","space":"1","section":"","owner_note":"Calvin K. Gaston","source_page":"records-g.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-g.htm","raw":"GASTON, Alexandria H., b. 1992-11-14, d. 2000-07-24, Age: 7, bur. 2000-07-28, Block: VALLEYV, Lot: 24, Space: 1, Calvin K. Gaston"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":5.0,"filter_year_used":1905.0,"name":"GIBISON OR GIBSON, Oscar","last_name":"GIBISON OR GIBSON","first_name":"Oscar","sex":"","birth_raw":"1901-04-28","death_raw":"1905-06-21","burial_raw":"1905-06-21","age_raw":"5","age_years":"5.0","block":"B10","lot":"69E","space":"2","section":"","owner_note":"Mrs. Ella Maier","source_page":"records-g.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-g.htm","raw":"GIBISON OR GIBSON, Oscar, b. 1901-04-28, d. 1905-06-21, Age: 5, bur. 1905-06-21, Block: B10, Lot: 69E, Space: 2, Mrs. Ella Maier"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1909.0,"name":"GIBISON, Clarence","last_name":"GIBISON","first_name":"Clarence","sex":"","birth_raw":"1905-06-13","death_raw":"1909-06-16","burial_raw":"","age_raw":"","age_years":"","block":"B15","lot":"5","space":"4","section":"","owner_note":"Mrs. Anna Gibison","source_page":"records-g.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-g.htm","raw":"GIBISON, Clarence, b. 1905-06-13, d. 1909-06-16, Block: B15, Lot: 5, Space: 4, Mrs. Anna Gibison"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":6.0,"filter_year_used":1913.0,"name":"GIFFEN, Linwood","last_name":"GIFFEN","first_name":"Linwood","sex":"","birth_raw":"1907-09-17","death_raw":"1913-07-09","burial_raw":"1913","age_raw":"","age_years":"","block":"B14","lot":"28","space":"1","section":"","owner_note":"Ernest N. Giffen","source_page":"records-g.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-g.htm","raw":"GIFFEN, Linwood, b. 1907-09-17, d. 1913-07-09, bur. 1913, Block: B14, Lot: 28, Space: 1, Ernest N. Giffen"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1977.0,"name":"GOHN, Shane","last_name":"GOHN","first_name":"Shane","sex":"","birth_raw":"","death_raw":"1977-12-23","burial_raw":"1977-12-27","age_raw":"3","age_years":"3.0","block":"GRACE","lot":"109NW","space":"2","section":"","owner_note":"Nadine Gohn","source_page":"records-g.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-g.htm","raw":"GOHN, Shane, d. 1977-12-23, Age: 3, bur. 1977-12-27, Block: GRACE, Lot: 109NW, Space: 2, Nadine Gohn"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":7.0,"filter_year_used":1967.0,"name":"GORDON, Gina","last_name":"GORDON","first_name":"Gina","sex":"","birth_raw":"1960","death_raw":"1967-08-21","burial_raw":"1968-06-12","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-g.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-g.htm","raw":"GORDON, Gina, b. 1960, d. 1967-08-21, bur. 1968-06-12, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":3.0,"filter_year_used":1909.0,"name":"GOSS, Lenora Anna","last_name":"GOSS","first_name":"Lenora Anna","sex":"","birth_raw":"1906","death_raw":"1909","burial_raw":"","age_raw":"","age_years":"","block":"B10","lot":"87E","space":"4","section":"","owner_note":"John Goss","source_page":"records-g.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-g.htm","raw":"GOSS, Lenora Anna, b. 1906, d. 1909, Block: B10, Lot: 87E, Space: 4, John Goss"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":7.0,"filter_year_used":1952.0,"name":"HANSEN, Douglas Lee","last_name":"HANSEN","first_name":"Douglas Lee","sex":"","birth_raw":"1945","death_raw":"","burial_raw":"1952-08-19","age_raw":"","age_years":"","block":"GRACE","lot":"278S","space":"1","section":"","owner_note":"Kenneth Hansen","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HANSEN, Douglas Lee, b. 1945, bur. 1952-08-19, Block: GRACE, Lot: 278S, Space: 1, Kenneth Hansen"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":11.0,"filter_year_used":1918.0,"name":"HARRIS, Mary R","last_name":"HARRIS","first_name":"Mary R","sex":"","birth_raw":"1907","death_raw":"1918","burial_raw":"","age_raw":"","age_years":"","block":"B28","lot":"7N","space":"1","section":"","owner_note":"Dale C. Harris","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HARRIS, Mary R, b. 1907, d. 1918, Block: B28, Lot: 7N, Space: 1, Dale C. Harris"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1944.0,"name":"HARTSOCK, Doris Mae","last_name":"HARTSOCK","first_name":"Doris Mae","sex":"","birth_raw":"1934-12-17","death_raw":"1944-03-05","burial_raw":"1944-03-08","age_raw":"10 yrs","age_years":"10.0","block":"B28","lot":"31","space":"1","section":"","owner_note":"Van Lake","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HARTSOCK, Doris Mae, b. 1934-12-17, d. 1944-03-05, Age: 10 yrs, bur. 1944-03-08, Block: B28, Lot: 31, Space: 1, Van Lake"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":6.0,"filter_year_used":1963.0,"name":"HAY, Douglas Scott","last_name":"HAY","first_name":"Douglas Scott","sex":"","birth_raw":"1957","death_raw":"","burial_raw":"1963-08-06","age_raw":"","age_years":"","block":"FERNLND","lot":"13","space":"4","section":"","owner_note":"Mrs. Fred Goss","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HAY, Douglas Scott, b. 1957, bur. 1963-08-06, Block: FERNLND, Lot: 13, Space: 4, Mrs. Fred Goss"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1933.0,"name":"HEDGES, Helen Pauline","last_name":"HEDGES","first_name":"Helen Pauline","sex":"","birth_raw":"1927","death_raw":"1933","burial_raw":"1933-08-30","age_raw":"6 yrs","age_years":"6.0","block":"B23","lot":"27","space":"3","section":"","owner_note":"J.B. Hedges","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HEDGES, Helen Pauline, b. 1927, d. 1933, Age: 6 yrs, bur. 1933-08-30, Block: B23, Lot: 27, Space: 3, J.B. Hedges"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1910.0,"name":"HEDGES, Stanley L","last_name":"HEDGES","first_name":"Stanley L","sex":"","birth_raw":"1906-09-02","death_raw":"1910-11-27","burial_raw":"","age_raw":"","age_years":"","block":"B5","lot":"38","space":"3","section":"","owner_note":"George A. and Heirs Hedges","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HEDGES, Stanley L, b. 1906-09-02, d. 1910-11-27, Block: B5, Lot: 38, Space: 3, George A. and Heirs Hedges"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":2.0,"filter_year_used":1936.0,"name":"HEEFAUVER, Anna Florence","last_name":"HEEFAUVER","first_name":"Anna Florence","sex":"","birth_raw":"1934","death_raw":"","burial_raw":"1936-03-07","age_raw":"","age_years":"","block":"FERNLND","lot":"6","space":"1","section":"","owner_note":"Anna Bush","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HEEFAUVER, Anna Florence, b. 1934, bur. 1936-03-07, Block: FERNLND, Lot: 6, Space: 1, Anna Bush"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":11.0,"filter_year_used":1983.0,"name":"HELMS, Emily","last_name":"HELMS","first_name":"Emily","sex":"","birth_raw":"1972-07-22","death_raw":"1983-08-03","burial_raw":"1983-10-14","age_raw":"11","age_years":"11.0","block":"GRACE","lot":"275C","space":"1","section":"","owner_note":"Charles M. & Lelia B. Helms","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HELMS, Emily, b. 1972-07-22, d. 1983-08-03, Age: 11, bur. 1983-10-14, Block: GRACE, Lot: 275C, Space: 1, Charles M. & Lelia B. Helms"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":12.0,"filter_year_used":1905.0,"name":"HENDRICKS, Johnny","last_name":"HENDRICKS","first_name":"Johnny","sex":"","birth_raw":"","death_raw":"1905-02-07","burial_raw":"","age_raw":"12 yrs","age_years":"12.0","block":"B11","lot":"50","space":"1","section":"","owner_note":"Grand Army of Repu","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HENDRICKS, Johnny, d. 1905-02-07, Age: 12 yrs, Block: B11, Lot: 50, Space: 1, Grand Army of Repu"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":6.0,"filter_year_used":1955.0,"name":"HESS, Susan Rae","last_name":"HESS","first_name":"Susan Rae","sex":"","birth_raw":"1949-08-31","death_raw":"","burial_raw":"1955-04-23","age_raw":"","age_years":"","block":"FAIRVW","lot":"130N","space":"1","section":"","owner_note":"Raymond Hess","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HESS, Susan Rae, b. 1949-08-31, bur. 1955-04-23, Block: FAIRVW, Lot: 130N, Space: 1, Raymond Hess"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":7.0,"filter_year_used":1902.0,"name":"HESSELSCHWERDT, Carl","last_name":"HESSELSCHWERDT","first_name":"Carl","sex":"","birth_raw":"1895-10-14","death_raw":"1902-10-27","burial_raw":"1902","age_raw":"","age_years":"","block":"B10","lot":"87W","space":"1","section":"","owner_note":"Minnie Hesselschwerdt","source_page":"records-ha-he.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ha-he.htm","raw":"HESSELSCHWERDT, Carl, b. 1895-10-14, d. 1902-10-27, bur. 1902, Block: B10, Lot: 87W, Space: 1, Minnie Hesselschwerdt"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":7.0,"filter_year_used":1921.0,"name":"HILL, Billy","last_name":"HILL","first_name":"Billy","sex":"","birth_raw":"1914-02-05","death_raw":"1921-07-11","burial_raw":"1921","age_raw":"","age_years":"","block":"B16","lot":"17","space":"2","section":"","owner_note":"J.F. Hill","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HILL, Billy, b. 1914-02-05, d. 1921-07-11, bur. 1921, Block: B16, Lot: 17, Space: 2, J.F. Hill"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":11.0,"filter_year_used":1922.0,"name":"HOBBEY, Sylvester","last_name":"HOBBEY","first_name":"Sylvester","sex":"","birth_raw":"1911-05-16","death_raw":"1922-10-18","burial_raw":"","age_raw":"11yrs","age_years":"11.0","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOBBEY, Sylvester, b. 1911-05-16, d. 1922-10-18, Age: 11yrs, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":11.0,"filter_year_used":1922.0,"name":"HOFFEY, Sylvester","last_name":"HOFFEY","first_name":"Sylvester","sex":"","birth_raw":"1911-05-16","death_raw":"1922-10-18","burial_raw":"1922-10-19","age_raw":"","age_years":"","block":"B26","lot":"10","space":"4","section":"","owner_note":"William J. Kindle","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOFFEY, Sylvester, b. 1911-05-16, d. 1922-10-18, bur. 1922-10-19, Block: B26, Lot: 10, Space: 4, William J. Kindle"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":12.0,"filter_year_used":1922.0,"name":"HOLSON OR HALSON, Patricia (Earl R)","last_name":"HOLSON OR HALSON","first_name":"Patricia (Earl R)","sex":"","birth_raw":"1910","death_raw":"1922","burial_raw":"1945-10-12","age_raw":"","age_years":"","block":"B9","lot":"19","space":"3","section":"","owner_note":"Malinda McCollister","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOLSON OR HALSON, Patricia (Earl R), b. 1910, d. 1922, bur. 1945-10-12, Block: B9, Lot: 19, Space: 3, Malinda McCollister"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1930.0,"name":"HORN, Harvey Harold","last_name":"HORN","first_name":"Harvey Harold","sex":"","birth_raw":"1928","death_raw":"","burial_raw":"1930-02-17","age_raw":"2y","age_years":"2.0","block":"B25","lot":"4N","space":"4","section":"","owner_note":"Frank J. Yordi","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HORN, Harvey Harold, b. 1928, Age: 2y, bur. 1930-02-17, Block: B25, Lot: 4N, Space: 4, Frank J. Yordi"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1904.0,"name":"HOSTETLER, Hattie May","last_name":"HOSTETLER","first_name":"Hattie May","sex":"","birth_raw":"1894-02-01","death_raw":"1904-03-24","burial_raw":"1904-03-30","age_raw":"10yrs","age_years":"10.0","block":"B9","lot":"90","space":"3","section":"","owner_note":"E.B. Hostetler","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOSTETLER, Hattie May, b. 1894-02-01, d. 1904-03-24, Age: 10yrs, bur. 1904-03-30, Block: B9, Lot: 90, Space: 3, E.B. Hostetler"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":8.0,"filter_year_used":1938.0,"name":"HOTZ, Nancy L","last_name":"HOTZ","first_name":"Nancy L","sex":"","birth_raw":"1930","death_raw":"","burial_raw":"1938-03-23","age_raw":"8yrs","age_years":"8.0","block":"B23","lot":"2N","space":"1","section":"","owner_note":"Geroge Hotz","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOTZ, Nancy L, b. 1930, Age: 8yrs, bur. 1938-03-23, Block: B23, Lot: 2N, Space: 1, Geroge Hotz"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1930.0,"name":"HOWARD, Reilly H","last_name":"HOWARD","first_name":"Reilly H","sex":"","birth_raw":"1924-06-19","death_raw":"1930-04-19","burial_raw":"","age_raw":"6yrs","age_years":"6.0","block":"FERNLND","lot":"43","space":"2","section":"","owner_note":"Harold M. Howard","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOWARD, Reilly H, b. 1924-06-19, d. 1930-04-19, Age: 6yrs, Block: FERNLND, Lot: 43, Space: 2, Harold M. Howard"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":2.0,"filter_year_used":1912.0,"name":"HOWELL, John Jr.","last_name":"HOWELL","first_name":"John Jr.","sex":"","birth_raw":"1910","death_raw":"1912","burial_raw":"1912","age_raw":"","age_years":"","block":"B13","lot":"11E","space":"1","section":"","owner_note":"John W. Howell","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOWELL, John Jr., b. 1910, d. 1912, bur. 1912, Block: B13, Lot: 11E, Space: 1, John W. Howell"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1947.0,"name":"HOWELL, Keith","last_name":"HOWELL","first_name":"Keith","sex":"","birth_raw":"","death_raw":"","burial_raw":"1947-06-07","age_raw":"10","age_years":"10.0","block":"PR HILL","lot":"200","space":"1","section":"","owner_note":"Herbert & Sarah (Howell) Michener","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HOWELL, Keith, Age: 10, bur. 1947-06-07, Block: PR HILL, Lot: 200, Space: 1, Herbert & Sarah (Howell) Michener"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":8.0,"filter_year_used":1918.0,"name":"HUGHES, Donald","last_name":"HUGHES","first_name":"Donald","sex":"","birth_raw":"1910-09-21","death_raw":"1918-09-12","burial_raw":"","age_raw":"8yrs","age_years":"8.0","block":"B23","lot":"43S","space":"1","section":"","owner_note":"O.C. Hughes","source_page":"records-hi-hy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-hi-hy.htm","raw":"HUGHES, Donald, b. 1910-09-21, d. 1918-09-12, Age: 8yrs, Block: B23, Lot: 43S, Space: 1, O.C. Hughes"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":2.0,"filter_year_used":1934.0,"name":"IJAMS, MA","last_name":"IJAMS","first_name":"MA","sex":"","birth_raw":"1932","death_raw":"1934-11-29","burial_raw":"","age_raw":"","age_years":"","block":"B6","lot":"28","space":"6","section":"","owner_note":"Charles Newton","source_page":"records-i-j.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-i-j.htm","raw":"IJAMS, MA, b. 1932, d. 1934-11-29, Block: B6, Lot: 28, Space: 6, Charles Newton"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":5.0,"filter_year_used":1979.0,"name":"JACKSON, Robert O'Conner","last_name":"JACKSON","first_name":"Robert O'Conner","sex":"","birth_raw":"1974-08-02","death_raw":"1979-01-12","burial_raw":"1980-09-23","age_raw":"","age_years":"","block":"ROSEHIL","lot":"37","space":"1","section":"","owner_note":"Roberta Jackson","source_page":"records-i-j.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-i-j.htm","raw":"JACKSON, Robert O'Conner, b. 1974-08-02, d. 1979-01-12, bur. 1980-09-23, Block: ROSEHIL, Lot: 37, Space: 1, Roberta Jackson"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":11.0,"filter_year_used":1900.0,"name":"JONES, Ann","last_name":"JONES","first_name":"Ann","sex":"","birth_raw":"1889","death_raw":"1900","burial_raw":"","age_raw":"11yrs","age_years":"11.0","block":"B9","lot":"27E","space":"1","section":"","owner_note":"F.H.P. Edwards","source_page":"records-i-j.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-i-j.htm","raw":"JONES, Ann, b. 1889, d. 1900, Age: 11yrs, Block: B9, Lot: 27E, Space: 1, F.H.P. Edwards"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1906.0,"name":"KLISE, Thyra S.","last_name":"KLISE","first_name":"Thyra S.","sex":"","birth_raw":"1903-03-19","death_raw":"1906-03-24","burial_raw":"","age_raw":"3","age_years":"3.0","block":"B8","lot":"15","space":"3","section":"","owner_note":"H.E. Klise","source_page":"records-k.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-k.htm","raw":"KLISE, Thyra S., b. 1903-03-19, d. 1906-03-24, Age: 3, Block: B8, Lot: 15, Space: 3, H.E. Klise"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":3.0,"filter_year_used":1952.0,"name":"KNOKE, Robert W.","last_name":"KNOKE","first_name":"Robert W.","sex":"","birth_raw":"1949-07-07","death_raw":"1952-03-19","burial_raw":"1952-03-21","age_raw":"","age_years":"","block":"B29","lot":"104","space":"9","section":"","owner_note":"W. & F. Miller","source_page":"records-k.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-k.htm","raw":"KNOKE, Robert W., b. 1949-07-07, d. 1952-03-19, bur. 1952-03-21, Block: B29, Lot: 104, Space: 9, W. & F. Miller"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":10.0,"filter_year_used":1941.0,"name":"KONDORA, Karl Moore","last_name":"KONDORA","first_name":"Karl Moore","sex":"","birth_raw":"1931","death_raw":"1941","burial_raw":"","age_raw":"","age_years":"","block":"PR HILL","lot":"135","space":"3","section":"","owner_note":"George and Florence Kondora","source_page":"records-k.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-k.htm","raw":"KONDORA, Karl Moore, b. 1931, d. 1941, Block: PR HILL, Lot: 135, Space: 3, George and Florence Kondora"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.167,"filter_year_used":1904.0,"name":"KOT, Rosie","last_name":"KOT","first_name":"Rosie","sex":"","birth_raw":"","death_raw":"1904-07-03","burial_raw":"","age_raw":"2y 2mo","age_years":"2.167","block":"B9","lot":"41E","space":"3","section":"","owner_note":"Mary Karda","source_page":"records-k.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-k.htm","raw":"KOT, Rosie, d. 1904-07-03, Age: 2y 2mo, Block: B9, Lot: 41E, Space: 3, Mary Karda"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":9.0,"filter_year_used":1919.0,"name":"KOUDELKA, Frank","last_name":"KOUDELKA","first_name":"Frank","sex":"","birth_raw":"1910-05-10","death_raw":"1919-03-02","burial_raw":"","age_raw":"9","age_years":"9.0","block":"B27","lot":"3E","space":"2","section":"","owner_note":"Joseph Kouldelka","source_page":"records-k.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-k.htm","raw":"KOUDELKA, Frank, b. 1910-05-10, d. 1919-03-02, Age: 9, Block: B27, Lot: 3E, Space: 2, Joseph Kouldelka"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":9.0,"filter_year_used":1902.0,"name":"KREK, Myra","last_name":"KREK","first_name":"Myra","sex":"","birth_raw":"","death_raw":"1902-11-14","burial_raw":"","age_raw":"9","age_years":"9.0","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-k.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-k.htm","raw":"KREK, Myra, d. 1902-11-14, Age: 9, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":9.0,"filter_year_used":1920.0,"name":"KUBICEK, Helen (Ledna Helen)","last_name":"KUBICEK","first_name":"Helen (Ledna Helen)","sex":"","birth_raw":"1911","death_raw":"","burial_raw":"1920","age_raw":"9","age_years":"9.0","block":"B27","lot":"45","space":"3","section":"","owner_note":"E.C. Kubicek","source_page":"records-k.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-k.htm","raw":"KUBICEK, Helen (Ledna Helen), b. 1911, Age: 9, bur. 1920, Block: B27, Lot: 45, Space: 3, E.C. Kubicek"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":8.0,"filter_year_used":1970.0,"name":"LARSON, Rebecca","last_name":"LARSON","first_name":"Rebecca","sex":"","birth_raw":"1962-06-29","death_raw":"1970-07-11","burial_raw":"1971-06-03","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-l.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-l.htm","raw":"LARSON, Rebecca, b. 1962-06-29, d. 1970-07-11, bur. 1971-06-03, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1981.0,"name":"LEWIS-BECK, C. Gavin","last_name":"LEWIS-BECK","first_name":"C. Gavin","sex":"","birth_raw":"","death_raw":"1981-09-26","burial_raw":"1981-09-28","age_raw":"2","age_years":"2.0","block":"ROSEHIL","lot":"103","space":"1","section":"","owner_note":"Arline and Michael S. Lewis-Beck","source_page":"records-l.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-l.htm","raw":"LEWIS-BECK, C. Gavin, d. 1981-09-26, Age: 2, bur. 1981-09-28, Block: ROSEHIL, Lot: 103, Space: 1, Arline and Michael S. Lewis-Beck"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1926.0,"name":"MACHOVEC, Ruth Marie","last_name":"MACHOVEC","first_name":"Ruth Marie","sex":"","birth_raw":"1918-02-22","death_raw":"","burial_raw":"1926-07-22","age_raw":"6yrs","age_years":"6.0","block":"B23","lot":"50W","space":"3","section":"","owner_note":"Mrs. Thomas Machovec","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MACHOVEC, Ruth Marie, b. 1918-02-22, Age: 6yrs, bur. 1926-07-22, Block: B23, Lot: 50W, Space: 3, Mrs. Thomas Machovec"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1922.0,"name":"MARTIN, Mary Helen","last_name":"MARTIN","first_name":"Mary Helen","sex":"Female","birth_raw":"1918-12-07","death_raw":"1922-04-07","burial_raw":"1922-04-09","age_raw":"4","age_years":"4.0","block":"B20","lot":"8","space":"2","section":"","owner_note":"Abraham Martin","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MARTIN, Mary Helen, Female, b. 1918-12-07, d. 1922-04-07, Age: 4, bur. 1922-04-09, Block: B20, Lot: 8, Space: 2, Abraham Martin"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":5.0,"filter_year_used":1927.0,"name":"MARTIN, Phyllis Ann","last_name":"MARTIN","first_name":"Phyllis Ann","sex":"","birth_raw":"1921-08-22","death_raw":"1927-02-05","burial_raw":"1927-02-07","age_raw":"5 yrs","age_years":"5.0","block":"B26","lot":"24","space":"7","section":"","owner_note":"A.B. Graham","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MARTIN, Phyllis Ann, b. 1921-08-22, d. 1927-02-05, Age: 5 yrs, bur. 1927-02-07, Block: B26, Lot: 24, Space: 7, A.B. Graham"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1931.0,"name":"MATHES, Doris Maxine","last_name":"MATHES","first_name":"Doris Maxine","sex":"","birth_raw":"1921","death_raw":"","burial_raw":"1931-06-13","age_raw":"10yrs","age_years":"10.0","block":"B25","lot":"37","space":"1","section":"","owner_note":"W.V. Mathes","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MATHES, Doris Maxine, b. 1921, Age: 10yrs, bur. 1931-06-13, Block: B25, Lot: 37, Space: 1, W.V. Mathes"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1995.0,"name":"MCGLOTHLEN, John P","last_name":"MCGLOTHLEN","first_name":"John P","sex":"","birth_raw":"1988-12-15","death_raw":"1995-08-21","burial_raw":"1995-08-25","age_raw":"6","age_years":"6.0","block":"OAK GRN","lot":"63","space":"","section":"","owner_note":"Donna M. McGlothlen","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MCGLOTHLEN, John P, b. 1988-12-15, d. 1995-08-21, Age: 6, bur. 1995-08-25, Block: OAK GRN, Lot: 63, Donna M. McGlothlen"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":12.0,"filter_year_used":1909.0,"name":"MCLACHLAN, Anna","last_name":"MCLACHLAN","first_name":"Anna","sex":"","birth_raw":"1897","death_raw":"1909-01-29","burial_raw":"","age_raw":"12 yrs","age_years":"12.0","block":"B11","lot":"43","space":"3","section":"","owner_note":"Herman Ruppin","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MCLACHLAN, Anna, b. 1897, d. 1909-01-29, Age: 12 yrs, Block: B11, Lot: 43, Space: 3, Herman Ruppin"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":12.0,"filter_year_used":1926.0,"name":"MCNAMER, marie","last_name":"MCNAMER","first_name":"marie","sex":"","birth_raw":"1914","death_raw":"","burial_raw":"1926","age_raw":"12y","age_years":"12.0","block":"B29","lot":"98W","space":"1","section":"","owner_note":"Bert McNamer","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MCNAMER, marie, b. 1914, Age: 12y, bur. 1926, Block: B29, Lot: 98W, Space: 1, Bert McNamer"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1959.0,"name":"MCNERNEY, Coleen","last_name":"MCNERNEY","first_name":"Coleen","sex":"","birth_raw":"","death_raw":"","burial_raw":"1959-03-21","age_raw":"4yrs","age_years":"4.0","block":"B27","lot":"8N","space":"1","section":"","owner_note":"John P. McNerney","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MCNERNEY, Coleen, Age: 4yrs, bur. 1959-03-21, Block: B27, Lot: 8N, Space: 1, John P. McNerney"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":11.0,"filter_year_used":1918.0,"name":"MERRIFIELD, Manley G","last_name":"MERRIFIELD","first_name":"Manley G","sex":"","birth_raw":"1907-03-29","death_raw":"1918-01-24","burial_raw":"1918","age_raw":"11y","age_years":"11.0","block":"B21","lot":"7","space":"1","section":"","owner_note":"Charles Merrifield","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MERRIFIELD, Manley G, b. 1907-03-29, d. 1918-01-24, Age: 11y, bur. 1918, Block: B21, Lot: 7, Space: 1, Charles Merrifield"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":9.0,"filter_year_used":1997.0,"name":"MEURICE, Emma DJR","last_name":"MEURICE","first_name":"Emma DJR","sex":"","birth_raw":"1987-08-26","death_raw":"1997-06-28","burial_raw":"1998-05-13","age_raw":"9","age_years":"9.0","block":"CEDARVW","lot":"61","space":"1","section":"","owner_note":"Mary-Hall or Yannick Reno or Meurice","source_page":"records-ma-me.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-ma-me.htm","raw":"MEURICE, Emma DJR, b. 1987-08-26, d. 1997-06-28, Age: 9, bur. 1998-05-13, Block: CEDARVW, Lot: 61, Space: 1, Mary-Hall or Yannick Reno or Meurice"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":6.0,"filter_year_used":1923.0,"name":"MILLER, Dean Edward","last_name":"MILLER","first_name":"Dean Edward","sex":"","birth_raw":"1917","death_raw":"","burial_raw":"1923-03-03","age_raw":"","age_years":"","block":"B29","lot":"7W","space":"3","section":"","owner_note":"F.M. Miller","source_page":"records-mi-my.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-mi-my.htm","raw":"MILLER, Dean Edward, b. 1917, bur. 1923-03-03, Block: B29, Lot: 7W, Space: 3, F.M. Miller"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":6.0,"filter_year_used":1930.0,"name":"MILLER, Joan","last_name":"MILLER","first_name":"Joan","sex":"","birth_raw":"1924","death_raw":"","burial_raw":"1930-04-12","age_raw":"","age_years":"","block":"B29","lot":"7W","space":"4","section":"","owner_note":"F.M. Miller","source_page":"records-mi-my.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-mi-my.htm","raw":"MILLER, Joan, b. 1924, bur. 1930-04-12, Block: B29, Lot: 7W, Space: 4, F.M. Miller"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1921.0,"name":"MILLS, Grant H","last_name":"MILLS","first_name":"Grant H","sex":"","birth_raw":"1918","death_raw":"","burial_raw":"1921","age_raw":"3yrs","age_years":"3.0","block":"B26","lot":"36N","space":"3","section":"","owner_note":"Mrs. Nora M.E. Mills","source_page":"records-mi-my.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-mi-my.htm","raw":"MILLS, Grant H, b. 1918, Age: 3yrs, bur. 1921, Block: B26, Lot: 36N, Space: 3, Mrs. Nora M.E. Mills"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":9.0,"filter_year_used":1969.0,"name":"MOORE, Andrew","last_name":"MOORE","first_name":"Andrew","sex":"","birth_raw":"1960-05-28","death_raw":"1969-11-06","burial_raw":"1971-06-03","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-mi-my.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-mi-my.htm","raw":"MOORE, Andrew, b. 1960-05-28, d. 1969-11-06, bur. 1971-06-03, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1936.0,"name":"MOORE, Jackie Dean","last_name":"MOORE","first_name":"Jackie Dean","sex":"","birth_raw":"1930","death_raw":"","burial_raw":"1936-01-24","age_raw":"6y","age_years":"6.0","block":"B20","lot":"130","space":"1","section":"","owner_note":"A.W. Soeth","source_page":"records-mi-my.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-mi-my.htm","raw":"MOORE, Jackie Dean, b. 1930, Age: 6y, bur. 1936-01-24, Block: B20, Lot: 130, Space: 1, A.W. Soeth"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":9.0,"filter_year_used":1963.0,"name":"MORTON, Brent H","last_name":"MORTON","first_name":"Brent H","sex":"Male","birth_raw":"1954-05-22","death_raw":"1963-12-10","burial_raw":"2006-05-26","age_raw":"","age_years":"","block":"OAKVW","lot":"127","space":"","section":"","owner_note":"Laurel A Morton","source_page":"records-mi-my.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-mi-my.htm","raw":"MORTON, Brent H, Male, b. 1954-05-22, d. 1963-12-10, bur. 2006-05-26, Block: OAKVW, Lot: 127, Laurel A Morton"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1921.0,"name":"NELSON, Robert W","last_name":"NELSON","first_name":"Robert W","sex":"","birth_raw":"1918-05-07","death_raw":"1921-08-22","burial_raw":"","age_raw":"3y","age_years":"3.0","block":"B26","lot":"33","space":"1","section":"","owner_note":"William Nelson","source_page":"records-n-o.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-n-o.htm","raw":"NELSON, Robert W, b. 1918-05-07, d. 1921-08-22, Age: 3y, Block: B26, Lot: 33, Space: 1, William Nelson"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":5.0,"filter_year_used":1910.0,"name":"PADEN, Douglas J.","last_name":"PADEN","first_name":"Douglas J.","sex":"","birth_raw":"1905-05-13","death_raw":"1910-08-13","burial_raw":"1910","age_raw":"","age_years":"","block":"B16","lot":"96","space":"1","section":"","owner_note":"J.F. Paden","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"PADEN, Douglas J., b. 1905-05-13, d. 1910-08-13, bur. 1910, Block: B16, Lot: 96, Space: 1, J.F. Paden"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1968.0,"name":"PALOS, Jeffrey","last_name":"PALOS","first_name":"Jeffrey","sex":"","birth_raw":"1964-08-05","death_raw":"1968-11-07","burial_raw":"1969-06-19","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"PALOS, Jeffrey, b. 1964-08-05, d. 1968-11-07, bur. 1969-06-19, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":8.0,"filter_year_used":1919.0,"name":"PHELPS, Clarence J.","last_name":"PHELPS","first_name":"Clarence J.","sex":"","birth_raw":"1911-09-05","death_raw":"1919-04-01","burial_raw":"1919","age_raw":"8","age_years":"8.0","block":"B21","lot":"50","space":"1","section":"","owner_note":"Josephine Phelps","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"PHELPS, Clarence J., b. 1911-09-05, d. 1919-04-01, Age: 8, bur. 1919, Block: B21, Lot: 50, Space: 1, Josephine Phelps"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1932.0,"name":"PIXLEY, Robert Wayne","last_name":"PIXLEY","first_name":"Robert Wayne","sex":"","birth_raw":"1922-10-10","death_raw":"","burial_raw":"1932-02-05","age_raw":"10","age_years":"10.0","block":"FERNLND","lot":"40","space":"3","section":"","owner_note":"William H. Pixley","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"PIXLEY, Robert Wayne, b. 1922-10-10, Age: 10, bur. 1932-02-05, Block: FERNLND, Lot: 40, Space: 3, William H. Pixley"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":7.0,"filter_year_used":1901.0,"name":"POLLARD, Sarah Irene","last_name":"POLLARD","first_name":"Sarah Irene","sex":"","birth_raw":"1893-02-09","death_raw":"1901-05-22","burial_raw":"1901","age_raw":"7","age_years":"7.0","block":"B17","lot":"3","space":"1","section":"","owner_note":"A.L. Pollard","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"POLLARD, Sarah Irene, b. 1893-02-09, d. 1901-05-22, Age: 7, bur. 1901, Block: B17, Lot: 3, Space: 1, A.L. Pollard"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":1.583,"filter_year_used":1904.0,"name":"PORCH, Clarence A.","last_name":"PORCH","first_name":"Clarence A.","sex":"","birth_raw":"1902-07-01","death_raw":"1904-02-14","burial_raw":"","age_raw":"19m","age_years":"1.583","block":"B9","lot":"22","space":"2","section":"","owner_note":"W.J. Emmons","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"PORCH, Clarence A., b. 1902-07-01, d. 1904-02-14, Age: 19m, Block: B9, Lot: 22, Space: 2, W.J. Emmons"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":7.0,"filter_year_used":1933.0,"name":"POWNALL, Carol","last_name":"POWNALL","first_name":"Carol","sex":"","birth_raw":"1926","death_raw":"","burial_raw":"1933-06-21","age_raw":"","age_years":"","block":"GRACE","lot":"22","space":"1","section":"","owner_note":"Fred M. Pownell","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"POWNALL, Carol, b. 1926, bur. 1933-06-21, Block: GRACE, Lot: 22, Space: 1, Fred M. Pownell"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1932.0,"name":"PROPST, Dorothy","last_name":"PROPST","first_name":"Dorothy","sex":"","birth_raw":"1926","death_raw":"1932","burial_raw":"1932-05-30","age_raw":"6","age_years":"6.0","block":"FERNLND","lot":"99","space":"3","section":"","owner_note":"W.L. Propst","source_page":"records-p-q.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-p-q.htm","raw":"PROPST, Dorothy, b. 1926, d. 1932, Age: 6, bur. 1932-05-30, Block: FERNLND, Lot: 99, Space: 3, W.L. Propst"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1961.0,"name":"RAKER, Michael","last_name":"RAKER","first_name":"Michael","sex":"","birth_raw":"","death_raw":"","burial_raw":"1961-02-11","age_raw":"10","age_years":"10.0","block":"O4","lot":"45","space":"1","section":"","owner_note":"Mrs. Clara Wentzell","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"RAKER, Michael, Age: 10, bur. 1961-02-11, Block: O4, Lot: 45, Space: 1, Mrs. Clara Wentzell"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1970.0,"name":"RAND, Minerva E","last_name":"RAND","first_name":"Minerva E","sex":"","birth_raw":"","death_raw":"1970","burial_raw":"","age_raw":"4","age_years":"4.0","block":"O3","lot":"41","space":"2","section":"","owner_note":"Owner Unknown","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"RAND, Minerva E, d. 1970, Age: 4, Block: O3, Lot: 41, Space: 2, Owner Unknown"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1916.0,"name":"RATE, Alberta","last_name":"RATE","first_name":"Alberta","sex":"","birth_raw":"1912","death_raw":"1916-10-10","burial_raw":"1916","age_raw":"","age_years":"","block":"B14","lot":"4","space":"3","section":"","owner_note":"Mrs. Abbie Rate Bickett","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"RATE, Alberta, b. 1912, d. 1916-10-10, bur. 1916, Block: B14, Lot: 4, Space: 3, Mrs. Abbie Rate Bickett"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":8.0,"filter_year_used":1977.0,"name":"REED, Thomas","last_name":"REED","first_name":"Thomas","sex":"","birth_raw":"","death_raw":"1977-10-19","burial_raw":"1977-10-21","age_raw":"8","age_years":"8.0","block":"PR HILL","lot":"362S","space":"1","section":"","owner_note":"Gregory A. Reed","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"REED, Thomas, d. 1977-10-19, Age: 8, bur. 1977-10-21, Block: PR HILL, Lot: 362S, Space: 1, Gregory A. Reed"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1920.0,"name":"REHA, Frankie","last_name":"REHA","first_name":"Frankie","sex":"","birth_raw":"1910-08-16","death_raw":"1920-08-29","burial_raw":"1920","age_raw":"10","age_years":"10.0","block":"B27","lot":"3W","space":"1","section":"","owner_note":"George Reha","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"REHA, Frankie, b. 1910-08-16, d. 1920-08-29, Age: 10, bur. 1920, Block: B27, Lot: 3W, Space: 1, George Reha"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1933.0,"name":"RILEY, Helen Margaret","last_name":"RILEY","first_name":"Helen Margaret","sex":"","birth_raw":"","death_raw":"","burial_raw":"1933-08-06","age_raw":"4","age_years":"4.0","block":"B29","lot":"49W","space":"3","section":"","owner_note":"Mrs. Harriet I. Riley","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"RILEY, Helen Margaret, Age: 4, bur. 1933-08-06, Block: B29, Lot: 49W, Space: 3, Mrs. Harriet I. Riley"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1923.0,"name":"ROEGLER, Forrest B.","last_name":"ROEGLER","first_name":"Forrest B.","sex":"","birth_raw":"1920-04-29","death_raw":"","burial_raw":"1923-08-02","age_raw":"3","age_years":"3.0","block":"B23","lot":"29N","space":"5","section":"","owner_note":"Clarence W. Roegler","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"ROEGLER, Forrest B., b. 1920-04-29, Age: 3, bur. 1923-08-02, Block: B23, Lot: 29N, Space: 5, Clarence W. Roegler"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":2.0,"filter_year_used":1967.0,"name":"RUHL, Jeffrey","last_name":"RUHL","first_name":"Jeffrey","sex":"","birth_raw":"1965-02-23","death_raw":"1967-02-04","burial_raw":"1968-06-12","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-r.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-r.htm","raw":"RUHL, Jeffrey, b. 1965-02-23, d. 1967-02-04, bur. 1968-06-12, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1903.0,"name":"SAGER, Bharn","last_name":"SAGER","first_name":"Bharn","sex":"","birth_raw":"","death_raw":"1903-03-02","burial_raw":"","age_raw":"2-1/2 yr","age_years":"2.0","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SAGER, Bharn, d. 1903-03-02, Age: 2-1/2 yr, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1903.0,"name":"SAGER, Thora M.","last_name":"SAGER","first_name":"Thora M.","sex":"","birth_raw":"","death_raw":"1903-03-22","burial_raw":"","age_raw":"2y","age_years":"2.0","block":"B10","lot":"32W","space":"1","section":"","owner_note":"Mary Jane Sager","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SAGER, Thora M., d. 1903-03-22, Age: 2y, Block: B10, Lot: 32W, Space: 1, Mary Jane Sager"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":3.0,"filter_year_used":1964.0,"name":"SALAZAR, Juan G.","last_name":"SALAZAR","first_name":"Juan G.","sex":"","birth_raw":"1961-05-16","death_raw":"1964-07-18","burial_raw":"1996-08-30","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SALAZAR, Juan G., b. 1961-05-16, d. 1964-07-18, bur. 1996-08-30, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":7.0,"filter_year_used":1901.0,"name":"SCHUMP, Donald","last_name":"SCHUMP","first_name":"Donald","sex":"","birth_raw":"1894","death_raw":"1901","burial_raw":"","age_raw":"7","age_years":"7.0","block":"B6","lot":"54E","space":"2","section":"","owner_note":"Charles C. Schump | Jr.","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SCHUMP, Donald, b. 1894, d. 1901, Age: 7, Block: B6, Lot: 54E, Space: 2, Charles C. Schump, Jr."},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":4.0,"filter_year_used":1933.0,"name":"SEYDEL, Patsy Ruth","last_name":"SEYDEL","first_name":"Patsy Ruth","sex":"","birth_raw":"1929","death_raw":"","burial_raw":"1933-12-22","age_raw":"","age_years":"","block":"B10","lot":"40W","space":"3","section":"","owner_note":"Mrs. J.C. Seydel","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SEYDEL, Patsy Ruth, b. 1929, bur. 1933-12-22, Block: B10, Lot: 40W, Space: 3, Mrs. J.C. Seydel"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":9.0,"filter_year_used":1926.0,"name":"SIDWELL, Leslie","last_name":"SIDWELL","first_name":"Leslie","sex":"","birth_raw":"1917","death_raw":"","burial_raw":"1926-05-09","age_raw":"8 or 9","age_years":"","block":"B23","lot":"10W","space":"1","section":"","owner_note":"Albert Sidwell","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SIDWELL, Leslie, b. 1917, Age: 8 or 9, bur. 1926-05-09, Block: B23, Lot: 10W, Space: 1, Albert Sidwell"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":2.0,"filter_year_used":1902.0,"name":"SINNING, Elizabeth Marie","last_name":"SINNING","first_name":"Elizabeth Marie","sex":"","birth_raw":"1900","death_raw":"1902","burial_raw":"","age_raw":"","age_years":"","block":"GRACE","lot":"233","space":"1","section":"","owner_note":"Augustus Sinning","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SINNING, Elizabeth Marie, b. 1900, d. 1902, Block: GRACE, Lot: 233, Space: 1, Augustus Sinning"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":2.0,"filter_year_used":1921.0,"name":"SLADEK, Howard E.","last_name":"SLADEK","first_name":"Howard E.","sex":"","birth_raw":"1919-11-26","death_raw":"1921-03-17","burial_raw":"1921","age_raw":"","age_years":"","block":"B18","lot":"30","space":"6","section":"","owner_note":"Mrs. John U. Miller","source_page":"records-sa-sl.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sa-sl.htm","raw":"SLADEK, Howard E., b. 1919-11-26, d. 1921-03-17, bur. 1921, Block: B18, Lot: 30, Space: 6, Mrs. John U. Miller"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.0,"filter_year_used":1906.0,"name":"SMITH, Edna Marie","last_name":"SMITH","first_name":"Edna Marie","sex":"","birth_raw":"","death_raw":"1906-10-07","burial_raw":"1906-10-09","age_raw":"2","age_years":"2.0","block":"B18","lot":"22","space":"4","section":"","owner_note":"Arthur G. Smith","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"SMITH, Edna Marie, d. 1906-10-07, Age: 2, bur. 1906-10-09, Block: B18, Lot: 22, Space: 4, Arthur G. Smith"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":2.0,"filter_year_used":1943.0,"name":"SMITH, Margorie Marie","last_name":"SMITH","first_name":"Margorie Marie","sex":"","birth_raw":"1941","death_raw":"","burial_raw":"1943-11-12","age_raw":"baby","age_years":"","block":"B13","lot":"2","space":"4","section":"","owner_note":"Joseph Rabas","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"SMITH, Margorie Marie, b. 1941, Age: baby, bur. 1943-11-12, Block: B13, Lot: 2, Space: 4, Joseph Rabas"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":3.0,"filter_year_used":1944.0,"name":"SNYDER, Marilyn","last_name":"SNYDER","first_name":"Marilyn","sex":"","birth_raw":"1941","death_raw":"","burial_raw":"1944-12-24","age_raw":"","age_years":"","block":"B26","lot":"12SW","space":"1","section":"","owner_note":"William H. Snyder | Jr.","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"SNYDER, Marilyn, b. 1941, bur. 1944-12-24, Block: B26, Lot: 12SW, Space: 1, William H. Snyder, Jr."},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":8.0,"filter_year_used":1910.0,"name":"SPRAKER, Margaret","last_name":"SPRAKER","first_name":"Margaret","sex":"","birth_raw":"1902","death_raw":"","burial_raw":"1910","age_raw":"","age_years":"","block":"B18","lot":"7","space":"3","section":"","owner_note":"J.C. Stouffer","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"SPRAKER, Margaret, b. 1902, bur. 1910, Block: B18, Lot: 7, Space: 3, J.C. Stouffer"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":2.0,"filter_year_used":1905.0,"name":"STAGG, Glenn Dale","last_name":"STAGG","first_name":"Glenn Dale","sex":"","birth_raw":"1903-01-13","death_raw":"1905-05-17","burial_raw":"","age_raw":"","age_years":"","block":"B10","lot":"154","space":"1","section":"","owner_note":"S.J. Stagg","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STAGG, Glenn Dale, b. 1903-01-13, d. 1905-05-17, Block: B10, Lot: 154, Space: 1, S.J. Stagg"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":2.0,"filter_year_used":1959.0,"name":"STAMLER, Susan Carol","last_name":"STAMLER","first_name":"Susan Carol","sex":"","birth_raw":"1957","death_raw":"","burial_raw":"1959-08-27","age_raw":"","age_years":"","block":"GRACE","lot":"153E","space":"1","section":"","owner_note":"Frederic W. Stamler","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STAMLER, Susan Carol, b. 1957, bur. 1959-08-27, Block: GRACE, Lot: 153E, Space: 1, Frederic W. Stamler"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":10.0,"filter_year_used":1960.0,"name":"STAMLER, Thomas Michael","last_name":"STAMLER","first_name":"Thomas Michael","sex":"","birth_raw":"1950","death_raw":"","burial_raw":"1960-01-08","age_raw":"","age_years":"","block":"GRACE","lot":"153E","space":"2","section":"","owner_note":"Frederic W. Stamler","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STAMLER, Thomas Michael, b. 1950, bur. 1960-01-08, Block: GRACE, Lot: 153E, Space: 2, Frederic W. Stamler"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1905.0,"name":"STEWARD, Jesse Glen","last_name":"STEWARD","first_name":"Jesse Glen","sex":"","birth_raw":"","death_raw":"1905-11-14","burial_raw":"","age_raw":"3","age_years":"3.0","block":"B18","lot":"10","space":"2","section":"","owner_note":"Mrs. George Steward","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STEWARD, Jesse Glen, d. 1905-11-14, Age: 3, Block: B18, Lot: 10, Space: 2, Mrs. George Steward"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":1.167,"filter_year_used":1988.0,"name":"STEWART, Hannah Marie","last_name":"STEWART","first_name":"Hannah Marie","sex":"","birth_raw":"","death_raw":"1988-07-22","burial_raw":"1988-07-22","age_raw":"14m","age_years":"1.167","block":"B27","lot":"9","space":"24","section":"","owner_note":"Todd T. & Janyce J. Stewart","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STEWART, Hannah Marie, d. 1988-07-22, Age: 14m, bur. 1988-07-22, Block: B27, Lot: 9, Space: 24, Todd T. & Janyce J. Stewart"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":7.0,"filter_year_used":1918.0,"name":"STRUB, Fay Lucille","last_name":"STRUB","first_name":"Fay Lucille","sex":"","birth_raw":"1911","death_raw":"1918","burial_raw":"","age_raw":"","age_years":"","block":"B10","lot":"163SW","space":"1","section":"","owner_note":"E.J. Strub","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STRUB, Fay Lucille, b. 1911, d. 1918, Block: B10, Lot: 163SW, Space: 1, E.J. Strub"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":10.0,"filter_year_used":1923.0,"name":"STRUB, Lawrence W.","last_name":"STRUB","first_name":"Lawrence W.","sex":"","birth_raw":"1913","death_raw":"","burial_raw":"1923-03-02","age_raw":"","age_years":"","block":"B10","lot":"163SW","space":"2","section":"","owner_note":"E.J. Strub","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STRUB, Lawrence W., b. 1913, bur. 1923-03-02, Block: B10, Lot: 163SW, Space: 2, E.J. Strub"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1912.0,"name":"STURM, Edna M.","last_name":"STURM","first_name":"Edna M.","sex":"","birth_raw":"1909","death_raw":"","burial_raw":"1912","age_raw":"3","age_years":"3.0","block":"B20","lot":"14","space":"2","section":"","owner_note":"Adam Sturm","source_page":"records-sm-sz.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-sm-sz.htm","raw":"STURM, Edna M., b. 1909, Age: 3, bur. 1912, Block: B20, Lot: 14, Space: 2, Adam Sturm"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":6.0,"filter_year_used":1966.0,"name":"TAMMES, Richard","last_name":"TAMMES","first_name":"Richard","sex":"","birth_raw":"1960","death_raw":"","burial_raw":"1966-07-05","age_raw":"6","age_years":"6.0","block":"FERNLND","lot":"131","space":"1","section":"","owner_note":"George E. Petsel","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"TAMMES, Richard, b. 1960, Age: 6, bur. 1966-07-05, Block: FERNLND, Lot: 131, Space: 1, George E. Petsel"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":5.0,"filter_year_used":1947.0,"name":"TAYLOR, David Hartwell","last_name":"TAYLOR","first_name":"David Hartwell","sex":"","birth_raw":"1942-10-20","death_raw":"1947-02-20","burial_raw":"1947-04-05","age_raw":"","age_years":"","block":"GRACE","lot":"21S","space":"1","section":"","owner_note":"Earle F. Taylor","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"TAYLOR, David Hartwell, b. 1942-10-20, d. 1947-02-20, bur. 1947-04-05, Block: GRACE, Lot: 21S, Space: 1, Earle F. Taylor"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1907.0,"name":"TEETERS, Ellis H","last_name":"TEETERS","first_name":"Ellis H","sex":"","birth_raw":"1903","death_raw":"1907-01-16","burial_raw":"","age_raw":"4y","age_years":"4.0","block":"B26","lot":"37N","space":"1","section":"","owner_note":"Wilber J. Teeters","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"TEETERS, Ellis H, b. 1903, d. 1907-01-16, Age: 4y, Block: B26, Lot: 37N, Space: 1, Wilber J. Teeters"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":8.0,"filter_year_used":1971.0,"name":"TIENAN, David","last_name":"TIENAN","first_name":"David","sex":"","birth_raw":"1963-04-01","death_raw":"1971-03-04","burial_raw":"1972-05-22","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"TIENAN, David, b. 1963-04-01, d. 1971-03-04, bur. 1972-05-22, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":9.0,"filter_year_used":1910.0,"name":"TOMS, Irene","last_name":"TOMS","first_name":"Irene","sex":"","birth_raw":"1901-07-20","death_raw":"1910-12-03","burial_raw":"","age_raw":"","age_years":"","block":"B9","lot":"70W","space":"4","section":"","owner_note":"Charles J. Toms","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"TOMS, Irene, b. 1901-07-20, d. 1910-12-03, Block: B9, Lot: 70W, Space: 4, Charles J. Toms"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":3.0,"filter_year_used":1991.0,"name":"TUERKE, Lydia","last_name":"TUERKE","first_name":"Lydia","sex":"","birth_raw":"1988-06-18","death_raw":"1991-01-13","burial_raw":"1992-08-28","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"TUERKE, Lydia, b. 1988-06-18, d. 1991-01-13, bur. 1992-08-28, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":8.0,"filter_year_used":1936.0,"name":"VERRY, Dorothy Ann","last_name":"VERRY","first_name":"Dorothy Ann","sex":"","birth_raw":"1928","death_raw":"","burial_raw":"1936-11-15","age_raw":"8y","age_years":"8.0","block":"FERNLND","lot":"93","space":"2","section":"","owner_note":"Ethel Verry Knight","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"VERRY, Dorothy Ann, b. 1928, Age: 8y, bur. 1936-11-15, Block: FERNLND, Lot: 93, Space: 2, Ethel Verry Knight"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":2.73,"filter_year_used":1905.0,"name":"VICKORY, Wilbert Marvin","last_name":"VICKORY","first_name":"Wilbert Marvin","sex":"","birth_raw":"1902-10-08","death_raw":"1905-07-01","burial_raw":"","age_raw":"2yrs 8m 23d","age_years":"2.73","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"VICKORY, Wilbert Marvin, b. 1902-10-08, d. 1905-07-01, Age: 2yrs 8m 23d, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":4.0,"filter_year_used":1914.0,"name":"VILLHAUER, Marcus","last_name":"VILLHAUER","first_name":"Marcus","sex":"","birth_raw":"1910","death_raw":"","burial_raw":"1914","age_raw":"child","age_years":"","block":"B8","lot":"49W","space":"8","section":"","owner_note":"H. Villhauer","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"VILLHAUER, Marcus, b. 1910, Age: child, bur. 1914, Block: B8, Lot: 49W, Space: 8, H. Villhauer"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1927.0,"name":"VOELCKERS, Norma Ann","last_name":"VOELCKERS","first_name":"Norma Ann","sex":"","birth_raw":"1923","death_raw":"1927","burial_raw":"1957-10-07","age_raw":"child","age_years":"","block":"GRACE","lot":"240S","space":"1","section":"","owner_note":"Nellie A. and Werner E. Voelckers","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"VOELCKERS, Norma Ann, b. 1923, d. 1927, Age: child, bur. 1957-10-07, Block: GRACE, Lot: 240S, Space: 1, Nellie A. and Werner E. Voelckers"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":4.0,"filter_year_used":1927.0,"name":"VOLCKERS, Norma","last_name":"VOLCKERS","first_name":"Norma","sex":"","birth_raw":"1923-10-04","death_raw":"1927-12-12","burial_raw":"","age_raw":"4yrs","age_years":"4.0","block":"UNKNOWN","lot":"X","space":"1","section":"","owner_note":"UNKNOWN BURIAL Blk23 | L1 | Sp14","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"VOLCKERS, Norma, b. 1923-10-04, d. 1927-12-12, Age: 4yrs, Block: UNKNOWN, Lot: X, Space: 1, UNKNOWN BURIAL Blk23, L1, Sp14"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1918.0,"name":"VOSS, John H","last_name":"VOSS","first_name":"John H","sex":"","birth_raw":"1914-11-01","death_raw":"1918-11-02","burial_raw":"1918","age_raw":"","age_years":"","block":"B3","lot":"34","space":"8","section":"","owner_note":"Sam Hanke","source_page":"records-t-v.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-t-v.htm","raw":"VOSS, John H, b. 1914-11-01, d. 1918-11-02, bur. 1918, Block: B3, Lot: 34, Space: 8, Sam Hanke"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":10.0,"filter_year_used":1914.0,"name":"WATSON, John Paul","last_name":"WATSON","first_name":"John Paul","sex":"Male","birth_raw":"1904*","death_raw":"1914*","burial_raw":"","age_raw":"10","age_years":"10.0","block":"O1","lot":"10","space":"3","section":"","owner_note":"Owner Unknown","source_page":"records-wa-we.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wa-we.htm","raw":"WATSON, John Paul, Male, b. 1904*, d. 1914*, Age: 10, Block: O1, Lot: 10, Space: 3, Owner Unknown"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":9.0,"filter_year_used":1989.0,"name":"WEBIE, Robert James","last_name":"WEBIE","first_name":"Robert James","sex":"","birth_raw":"","death_raw":"1989-05-03","burial_raw":"1989-05-05","age_raw":"9","age_years":"9.0","block":"GRANDVW","lot":"66","space":"5","section":"","owner_note":"Robert James Webie","source_page":"records-wa-we.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wa-we.htm","raw":"WEBIE, Robert James, d. 1989-05-03, Age: 9, bur. 1989-05-05, Block: GRANDVW, Lot: 66, Space: 5, Robert James Webie"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":11.0,"filter_year_used":1975.0,"name":"WEGMAN, Kyle","last_name":"WEGMAN","first_name":"Kyle","sex":"","birth_raw":"1962-09-11","death_raw":"1975-03-05","burial_raw":"1975-03-08","age_raw":"11 yrs","age_years":"11.0","block":"GRACEDR","lot":"205","space":"1","section":"","owner_note":"Thomas Wegman","source_page":"records-wa-we.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wa-we.htm","raw":"WEGMAN, Kyle, b. 1962-09-11, d. 1975-03-05, Age: 11 yrs, bur. 1975-03-08, Block: GRACEDR, Lot: 205, Space: 1, Thomas Wegman"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":3.0,"filter_year_used":1915.0,"name":"WENTZ, E Louise","last_name":"WENTZ","first_name":"E Louise","sex":"","birth_raw":"1912-09-21","death_raw":"1915-01-24","burial_raw":"","age_raw":"3yrs","age_years":"3.0","block":"B23","lot":"16N","space":"1","section":"","owner_note":"John P. Wentz","source_page":"records-wa-we.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wa-we.htm","raw":"WENTZ, E Louise, b. 1912-09-21, d. 1915-01-24, Age: 3yrs, Block: B23, Lot: 16N, Space: 1, John P. Wentz"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":5.0,"filter_year_used":1929.0,"name":"WHITE, Jessie Marie or Mary","last_name":"WHITE","first_name":"Jessie Marie or Mary","sex":"","birth_raw":"1924-05-12","death_raw":"1929-09-21","burial_raw":"1929-09-24","age_raw":"5yrs","age_years":"5.0","block":"B29","lot":"100","space":"5","section":"","owner_note":"Anton Yavorsky","source_page":"records-wh-wy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wh-wy.htm","raw":"WHITE, Jessie Marie or Mary, b. 1924-05-12, d. 1929-09-21, Age: 5yrs, bur. 1929-09-24, Block: B29, Lot: 100, Space: 5, Anton Yavorsky"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":10.0,"filter_year_used":1907.0,"name":"WHITEIS, Helen M","last_name":"WHITEIS","first_name":"Helen M","sex":"","birth_raw":"1897","death_raw":"","burial_raw":"1907","age_raw":"","age_years":"","block":"B16","lot":"27S","space":"2","section":"","owner_note":"W.R. White","source_page":"records-wh-wy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wh-wy.htm","raw":"WHITEIS, Helen M, b. 1897, bur. 1907, Block: B16, Lot: 27S, Space: 2, W.R. White"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":5.0,"filter_year_used":1935.0,"name":"WILLIAMS, Paul E.","last_name":"WILLIAMS","first_name":"Paul E.","sex":"","birth_raw":"1930","death_raw":"1935","burial_raw":"1936-03-30","age_raw":"","age_years":"","block":"B30","lot":"11","space":"1","section":"","owner_note":"Mrs. Belle Williams","source_page":"records-wh-wy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wh-wy.htm","raw":"WILLIAMS, Paul E., b. 1930, d. 1935, bur. 1936-03-30, Block: B30, Lot: 11, Space: 1, Mrs. Belle Williams"},{"filter_flag":"Core match","filter_age_source":"stated","filter_age_used":9.0,"filter_year_used":1931.0,"name":"WINDERS, Dean Elliott","last_name":"WINDERS","first_name":"Dean Elliott","sex":"","birth_raw":"1922-07-06","death_raw":"1931-03-17","burial_raw":"1931-03-19","age_raw":"9","age_years":"9.0","block":"B30","lot":"10","space":"3","section":"","owner_note":"Roy J. Winders","source_page":"records-wh-wy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wh-wy.htm","raw":"WINDERS, Dean Elliott, b. 1922-07-06, d. 1931-03-17, Age: 9, bur. 1931-03-19, Block: B30, Lot: 10, Space: 3, Roy J. Winders"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":5.0,"filter_year_used":1932.0,"name":"WORTHLEY, Phyllis Nelsine","last_name":"WORTHLEY","first_name":"Phyllis Nelsine","sex":"","birth_raw":"1927-09-13","death_raw":"1932-04-08","burial_raw":"1932-04-10","age_raw":"","age_years":"","block":"B20","lot":"116","space":"1","section":"","owner_note":"Evans A. Worthley","source_page":"records-wh-wy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wh-wy.htm","raw":"WORTHLEY, Phyllis Nelsine, b. 1927-09-13, d. 1932-04-08, bur. 1932-04-10, Block: B20, Lot: 116, Space: 1, Evans A. Worthley"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":7.0,"filter_year_used":1911.0,"name":"WORTMAN, Forrest J.","last_name":"WORTMAN","first_name":"Forrest J.","sex":"","birth_raw":"1904-05-27","death_raw":"1911-01-07","burial_raw":"1911","age_raw":"","age_years":"","block":"B15","lot":"33","space":"2","section":"","owner_note":"J.E. Wortman","source_page":"records-wh-wy.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-wh-wy.htm","raw":"WORTMAN, Forrest J., b. 1904-05-27, d. 1911-01-07, bur. 1911, Block: B15, Lot: 33, Space: 2, J.E. Wortman"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":3.0,"filter_year_used":1950.0,"name":"YAKISH, Wm Robert","last_name":"YAKISH","first_name":"Wm Robert","sex":"","birth_raw":"1947-09-17","death_raw":"1950-09-30","burial_raw":"1950-10-03","age_raw":"","age_years":"","block":"GRACE","lot":"66","space":"1","section":"","owner_note":"W.H. Yakish","source_page":"records-x-z.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-x-z.htm","raw":"YAKISH, Wm Robert, b. 1947-09-17, d. 1950-09-30, bur. 1950-10-03, Block: GRACE, Lot: 66, Space: 1, W.H. Yakish"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":12.0,"filter_year_used":1966.0,"name":"YENZER, Lawrence","last_name":"YENZER","first_name":"Lawrence","sex":"","birth_raw":"1954-01-29","death_raw":"1966-05-10","burial_raw":"1968-06-12","age_raw":"","age_years":"","block":"DEEDEDA","lot":"X","space":"X","section":"","owner_note":"DEEDED BODY PROGRAM","source_page":"records-x-z.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-x-z.htm","raw":"YENZER, Lawrence, b. 1954-01-29, d. 1966-05-10, bur. 1968-06-12, Block: DEEDEDA, Lot: X, Space: X, DEEDED BODY PROGRAM"},{"filter_flag":"Burial proxy","filter_age_source":"computed_burial_minus_birth","filter_age_used":6.0,"filter_year_used":1925.0,"name":"YORDI, Myrn","last_name":"YORDI","first_name":"Myrn","sex":"","birth_raw":"1919","death_raw":"","burial_raw":"1925","age_raw":"","age_years":"","block":"PR HILL","lot":"8S","space":"1","section":"","owner_note":"John Yordi","source_page":"records-x-z.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-x-z.htm","raw":"YORDI, Myrn, b. 1919, bur. 1925, Block: PR HILL, Lot: 8S, Space: 1, John Yordi"},{"filter_flag":"Core match","filter_age_source":"computed_years","filter_age_used":4.0,"filter_year_used":1913.0,"name":"YOUNG, Frederick Chas Jr.","last_name":"YOUNG","first_name":"Frederick Chas Jr.","sex":"","birth_raw":"1909-11-22","death_raw":"1913-07-23","burial_raw":"1913","age_raw":"","age_years":"","block":"B15","lot":"1","space":"2","section":"","owner_note":"F.C. Young","source_page":"records-x-z.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-x-z.htm","raw":"YOUNG, Frederick Chas Jr., b. 1909-11-22, d. 1913-07-23, bur. 1913, Block: B15, Lot: 1, Space: 2, F.C. Young"},{"filter_flag":"Burial proxy","filter_age_source":"stated","filter_age_used":9.0,"filter_year_used":1926.0,"name":"YOUNG, Gladys A.","last_name":"YOUNG","first_name":"Gladys A.","sex":"","birth_raw":"1917","death_raw":"","burial_raw":"1926","age_raw":"9","age_years":"9.0","block":"B29","lot":"108W","space":"1","section":"","owner_note":"Elmer J. Young","source_page":"records-x-z.htm","source_url":"https://www.interment.net/data/us/ia/johnson/oakland-cemetery/records-x-z.htm","raw":"YOUNG, Gladys A., b. 1917, Age: 9, bur. 1926, Block: B29, Lot: 108W, Space: 1, Elmer J. Young"}];
+
+    // ===========================================================
+    //   State
+    // ===========================================================
+    const state = {
+      search: '',
+      yearMin: 1900, yearMax: 2000,
+      ageMin: 1, ageMax: 13,
+      block: '',
+      flags: { 'Core match': true, 'Burial proxy': true },
+      sort: { col: 'filter_year_used', dir: 1 },
+      page: 1, pageSize: 40,
+      year: null,                // selected year in timeline
+      block_selected: null,      // selected block in grounds
+      pinned: [],                // array of { id, note }
+      storyTitle: '',
+      storyNarrative: '',
+      annotations: {},           // { [id]: "personal note" }
+    };
+
+    // Give every record a stable id so we can reference them
+    RECORDS.forEach((r, i) => {
+      r._id = i;
+      // Normalize numeric fields once
+      r._age = r.filter_age_used === '' ? null : parseFloat(r.filter_age_used);
+      r._year = r.filter_year_used === '' ? null : parseInt(r.filter_year_used, 10);
+    });
+
+    // Persistence — only works if localStorage is available (standalone file in a browser)
+    const LS_KEY = 'oaklandMemorialState_v1';
+    function saveState() {
+      try {
+        const data = {
+          pinned: state.pinned,
+          storyTitle: state.storyTitle,
+          storyNarrative: state.storyNarrative,
+          annotations: state.annotations,
+        };
+        localStorage.setItem(LS_KEY, JSON.stringify(data));
+      } catch (e) { /* no-op */ }
+    }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        state.pinned = Array.isArray(d.pinned) ? d.pinned : [];
+        state.storyTitle = d.storyTitle || '';
+        state.storyNarrative = d.storyNarrative || '';
+        state.annotations = d.annotations || {};
+      } catch (e) { /* no-op */ }
+    }
+
+    // ===========================================================
+    //   Utilities
+    // ===========================================================
+    const $ = (sel, ctx = document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+    function titleName(r) {
+      // Data is 'LAST, First' — render as 'First LAST' for display,
+      // but preserve the 'LAST, First' form in brackets since that's how cemetery ledgers list it.
+      if (r.first_name && r.last_name) return `${r.first_name} ${r.last_name}`;
+      return r.name;
+    }
+
+    function lifespan(r) {
+      const b = r.birth_raw || '';
+      const d = r.death_raw || r.burial_raw || '';
+      if (b && d) return `${b}  —  ${d}`;
+      if (d) return d;
+      if (b) return `b. ${b}`;
+      return '';
+    }
+
+    function ageDisplay(r) {
+      if (r.filter_age_source === 'unknown_baby_infant') return 'age unknown';
+      if (r._age === null) return '—';
+      const whole = Math.floor(r._age);
+      const rem = r._age - whole;
+      if (rem < 0.04) return `${whole} yr`;
+      const months = Math.round(rem * 12);
+      return `${whole} yr ${months} mo`;
+    }
+
+    function ageSourceLabel(s) {
+      return ({
+        'stated': 'stated in record',
+        'computed_years': 'computed from birth & death years',
+        'computed_burial_minus_birth': 'computed from birth & burial years',
+        'unknown_baby_infant': 'unknown (record labeled Baby / Infant)',
+      })[s] || s || '—';
+    }
+
+    function flagClass(f) {
+      if (f === 'Core match' || !f) return 'core';
+      if (f === 'Burial proxy') return 'proxy';
+      if (f === 'Baby / Infant (no age)') return 'baby';
+      return '';
+    }
+    function flagLabel(f) {
+      if (!f || f === 'Core match') return 'Core match';
+      if (f === 'Burial proxy') return 'Burial proxy';
+      if (f === 'Baby / Infant (no age)') return 'Baby / Infant';
+      return f;
+    }
+    function flagTipAttrs(f) {
+      // Returns an attribute string to paste into a flag-tag span
+      if (!f || f === 'Core match') {
+        return 'class="flag-tag core tip-silent" data-tip-title="Core match" data-tip="Explicit death date in 1900–2000 AND a usable age. The strongest class of match."';
+      }
+      if (f === 'Burial proxy') {
+        return 'class="flag-tag proxy tip-silent" data-tip-title="Burial proxy" data-tip="No death date in the record; burial date (in 1900–2000) stands in as a proxy. Age stated, or computed from birth and burial years."';
+      }
+      if (f === 'Baby / Infant (no age)') {
+        return 'class="flag-tag baby tip-silent" data-tip-title="Baby / Infant (no age)" data-tip="Record named literally \'Baby\' or \'Infant\' (often unnamed at death) with no usable age. Included because the year of death or burial falls in range."';
+      }
+      return 'class="flag-tag"';
+    }
+
+    function escapeHtml(s) {
+      if (s == null) return '';
+      return String(s).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function debounce(fn, ms) {
+      let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+    }
+
+    // ===========================================================
+    //   Tabs
+    // ===========================================================
+    function initTabs() {
+      $$('nav.tabs button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          $$('nav.tabs button').forEach(b => b.classList.toggle('active', b === btn));
+          $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tab));
+          // Render lazily when needed
+          if (tab === 'timeline') renderTimeline();
+          if (tab === 'grounds') renderGrounds();
+          if (tab === 'stories') {   }
+        });
+      });
+    }
+
+    // ===========================================================
+    //   Overview
+    // ===========================================================
+    function renderOverview() {
+      const total = RECORDS.length;
+      const core = RECORDS.filter(r => r.filter_flag === 'Core match' || !r.filter_flag).length;
+      const proxy = RECORDS.filter(r => r.filter_flag === 'burial-proxy').length;
+      const baby = RECORDS.filter(r => r.filter_flag === 'baby-infant-no-age').length;
+      const years = RECORDS.map(r => r._year).filter(y => y != null);
+      const ages = RECORDS.map(r => r._age).filter(a => a != null);
+      const blocks = new Set(RECORDS.map(r => r.block));
+      const minY = Math.min(...years), maxY = Math.max(...years);
+
+      const stats = [
+        { label: 'Children remembered', value: total.toLocaleString(), note: '159 curated records' },
+        { label: 'Earliest', value: minY, note: 'year recorded' },
+        { label: 'Latest', value: maxY, note: 'year recorded' },
+        { label: 'Blocks', value: blocks.size, note: 'distinct areas' },
+        { label: 'Core matches', value: core, note: 'with explicit age' },
+        
+      ];
+
+      $('#statsRow').innerHTML = stats.map(s => `
+        <div class="stat">
+          <div class="label">${escapeHtml(s.label)}</div>
+          <div class="value">${escapeHtml(s.value)}</div>
+          <div class="note">${escapeHtml(s.note)}</div>
+        </div>`).join('');
+
+      $('#prefaceCount').textContent = total.toLocaleString();
+
+      // Age histogram (bucket floor(age))
+      const buckets = new Array(12).fill(0);
+      ages.forEach(a => {
+        const i = Math.min(11, Math.max(0, Math.floor(a) - 1));
+        buckets[i] += 1;
+      });
+      const maxB = Math.max(1, ...buckets);
+      const barW = 400 / 12;
+      $('#ageHist').innerHTML = buckets.map((v, i) => {
+        const h = (v / maxB) * 120;
+        const x = i * barW + 4;
+        return `
+          <rect x="${x}" y="${130 - h}" width="${barW - 6}" height="${h}">
+            <title>Age ${i + 1}–${i + 2}: ${v}</title>
+          </rect>
+          <text x="${x + (barW - 6)/2}" y="138" text-anchor="middle" font-size="9" fill="#6b5e4e">${i + 1}</text>`;
+      }).join('');
+
+      // Decade chart
+      const decades = {};
+      years.forEach(y => {
+        const d = Math.floor(y / 10) * 10;
+        decades[d] = (decades[d] || 0) + 1;
+      });
+      const decadeKeys = Object.keys(decades).map(k => +k).sort((a, b) => a - b);
+      const dMax = Math.max(1, ...Object.values(decades));
+      const dw = 400 / decadeKeys.length;
+      $('#decadeChart').innerHTML = decadeKeys.map((k, i) => {
+        const v = decades[k];
+        const h = (v / dMax) * 80;
+        const x = i * dw + 2;
+        return `
+          <rect x="${x}" y="${96 - h}" width="${dw - 4}" height="${h}" fill="#7a6238">
+            <title>${k}s: ${v}</title>
+          </rect>
+          <text x="${x + (dw - 4)/2}" y="${92 - h}" text-anchor="middle" font-size="9" fill="#2a2520">${v}</text>
+          <text x="${x + (dw - 4)/2}" y="110" text-anchor="middle" font-size="10" fill="#6b5e4e">${k}s</text>`;
+      }).join('');
+    }
+
+    // ===========================================================
+    //   Browse
+    // ===========================================================
+    function getFiltered() {
+      const q = state.search.trim().toLowerCase();
+      return RECORDS.filter(r => {
+        // flags
+        if (!state.flags[r.filter_flag || '']) return false;
+        // search
+        if (q && !r.name.toLowerCase().includes(q) && !(r.owner_note || '').toLowerCase().includes(q)) return false;
+        // year range (applies if record has year)
+        if (r._year != null && (r._year < state.yearMin || r._year > state.yearMax)) return false;
+        if (r._year == null && (state.yearMin > 1900 || state.yearMax < 2000)) {
+          // if user narrowed year range, exclude records with no year
+          return false;
+        }
+        // age
+        if (r._age != null && (r._age < state.ageMin || r._age > state.ageMax)) return false;
+        if (r._age == null && (state.ageMin > 1 || state.ageMax < 13)) return false;
+        // block
+        if (state.block && r.block !== state.block) return false;
+        // timeline year selection
+        if (state.year != null && r._year !== state.year) return false;
+        return true;
+      });
+    }
+
+    function sortRows(rows) {
+      const { col, dir } = state.sort;
+      const get = r => {
+        if (col === 'name') return (r.last_name + ' ' + r.first_name).toLowerCase();
+        if (col === 'filter_year_used') return r._year ?? -1;
+        if (col === 'filter_age_used') return r._age ?? -1;
+        if (col === 'block') return r.block + '|' + r.lot + '|' + r.space;
+        if (col === 'filter_flag') return r.filter_flag || '';
+        return '';
+      };
+      return rows.slice().sort((a, b) => {
+        const va = get(a), vb = get(b);
+        if (va < vb) return -1 * dir;
+        if (va > vb) return 1 * dir;
+        return a._id - b._id;
+      });
+    }
+
+    function renderBrowse() {
+      const all = getFiltered();
+      const sorted = sortRows(all);
+      const total = sorted.length;
+      const pages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.page > pages) state.page = pages;
+      const start = (state.page - 1) * state.pageSize;
+      const rows = sorted.slice(start, start + state.pageSize);
+
+      const pinnedIds = new Set(state.pinned.map(p => p.id));
+
+      $('#recordsBody').innerHTML = rows.map(r => `
+        <tr data-id="${r._id}" class="${pinnedIds.has(r._id) ? 'pinned' : ''}">
+          <td class="name-cell">${escapeHtml(r.name)}</td>
+          <td>${escapeHtml(r._year ?? '—')}</td>
+          <td>${escapeHtml(ageDisplay(r))}</td>
+          <td>${escapeHtml(r.block)} · ${escapeHtml(r.lot || '—')} · ${escapeHtml(r.space || '—')}</td>
+          <td><span ${flagTipAttrs(r.filter_flag)}>${escapeHtml(flagLabel(r.filter_flag))}</span></td>
+          <td>
+            <button class="btn small pin-btn" data-id="${r._id}">${pinnedIds.has(r._id) ? '★ Pinned' : '☆ Pin'}</button>
+          </td>
+        </tr>
+      `).join('');
+
+      $('#resultCount').innerHTML = `<strong>${total}</strong> record${total === 1 ? '' : 's'} match the current filters`;
+      $('#pageInfo').textContent = total === 0 ? '—' : `Page ${state.page} of ${pages}`;
+      $('#prevPage').disabled = state.page <= 1;
+      $('#nextPage').disabled = state.page >= pages;
+
+      // Sort indicators
+      $$('#recordsTable th').forEach(th => {
+        const col = th.dataset.sort;
+        const ind = th.querySelector('.sort-ind') || (() => {
+          const s = document.createElement('span'); s.className = 'sort-ind'; th.appendChild(s); return s;
+        })();
+        ind.textContent = (state.sort.col === col) ? (state.sort.dir > 0 ? '▲' : '▼') : '';
+      });
+    }
+
+    function wireBrowseEvents() {
+      $('#searchInput').addEventListener('input', debounce(e => {
+        state.search = e.target.value; state.page = 1; renderBrowse();
+      }, 150));
+      ['yearMin', 'yearMax', 'ageMin', 'ageMax'].forEach(id => {
+        $('#' + id).addEventListener('change', e => {
+          state[id] = parseFloat(e.target.value);
+          state.page = 1; renderBrowse();
+        });
+      });
+      $('#blockSelect').addEventListener('change', e => { state.block = e.target.value; state.page = 1; renderBrowse(); });
+      $('#clearFilters').addEventListener('click', () => {
+        state.search = ''; state.yearMin = 1900; state.yearMax = 2000;
+        state.ageMin = 1; state.ageMax = 13; state.block = ''; state.year = null;
+        state.flags = { 'Core match': true, 'Burial proxy': true };
+        $('#searchInput').value = '';
+        $('#yearMin').value = 1900; $('#yearMax').value = 2000;
+        $('#ageMin').value = 1; $('#ageMax').value = 13;
+        $('#blockSelect').value = '';
+        $$('#flagChips input').forEach(i => i.checked = true);
+        $$('#flagChips label').forEach(l => l.classList.add('active'));
+        renderBrowse();
+      });
+      $('#flagChips').addEventListener('change', e => {
+        const input = e.target.closest('input');
+        if (!input) return;
+        const f = input.dataset.flag || '';
+        state.flags[f] = input.checked;
+        input.closest('label').classList.toggle('active', input.checked);
+        state.page = 1;
+        renderBrowse();
+      });
+      $$('#flagChips label').forEach(l => {
+        if (l.querySelector('input').checked) l.classList.add('active');
+      });
+      $$('#recordsTable th').forEach(th => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.sort;
+          if (!col) return;
+          if (state.sort.col === col) state.sort.dir *= -1;
+          else { state.sort.col = col; state.sort.dir = 1; }
+          renderBrowse();
+        });
+      });
+      $('#recordsTable').addEventListener('click', e => {
+        const pin = e.target.closest('.pin-btn');
+        if (pin) {
+          e.stopPropagation();
+          togglePin(parseInt(pin.dataset.id, 10));
+          renderBrowse();
+          
+          
+          return;
+        }
+        const tr = e.target.closest('tr[data-id]');
+        if (tr) openDrawer(parseInt(tr.dataset.id, 10));
+      });
+      $('#prevPage').addEventListener('click', () => { state.page = Math.max(1, state.page - 1); renderBrowse(); });
+      $('#nextPage').addEventListener('click', () => { state.page = state.page + 1; renderBrowse(); });
+      $('#exportCsv').addEventListener('click', exportFilteredCsv);
+    }
+
+    function populateBlockSelect() {
+      const blocks = Array.from(new Set(RECORDS.map(r => r.block))).sort();
+      $('#blockSelect').innerHTML = '<option value="">— all blocks —</option>' +
+        blocks.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join('');
+    }
+
+    // ===========================================================
+    //   Record detail drawer
+    // ===========================================================
+    function openDrawer(id) {
+      const r = RECORDS.find(x => x._id === id);
+      if (!r) return;
+
+      const pinned = state.pinned.some(p => p.id === id);
+
+      // When a key has a tooltip, pass an object { label, tipTitle, tip } as k
+      const detailRow = (k, v) => {
+        let keyHtml;
+        if (typeof k === 'string') {
+          keyHtml = escapeHtml(k);
+        } else {
+          keyHtml = `<span class="term" data-tip-title="${escapeHtml(k.tipTitle)}" data-tip="${escapeHtml(k.tip)}">${escapeHtml(k.label)}</span>`;
+        }
+        return `<div><div class="k">${keyHtml}</div><div class="v">${v || '—'}</div></div>`;
+      };
+
+      $('#drawerInner').innerHTML = `
+        <button class="close" id="drawerClose" aria-label="Close">×</button>
+        <div style="clear: both;"></div>
+        <div class="memorial-card">
+          <div class="in-memoriam">In Memoriam</div>
+          <h2>${escapeHtml(titleName(r))}</h2>
+          <div class="lifespan">${escapeHtml(lifespan(r))}</div>
+          <div class="age-line">${escapeHtml(ageDisplay(r))}</div>
+        </div>
+
+        <div class="detail-grid">
+          ${detailRow({ label: 'Surname Ledger', tipTitle: 'Surname Ledger', tip: 'The name as it appears in the cemetery register, in "LASTNAME, First Middle" order — the same way the ledgers were historically kept.' }, escapeHtml(r.name))}
+          ${detailRow('Sex', escapeHtml(r.sex || '—'))}
+          ${detailRow('Birth', escapeHtml(r.birth_raw || '—'))}
+          ${detailRow('Death', escapeHtml(r.death_raw || '—'))}
+          ${detailRow('Burial', escapeHtml(r.burial_raw || '—'))}
+          ${detailRow({ label: 'Age (record)', tipTitle: 'Age (record)', tip: 'The age exactly as it appears in the original ledger — which may be in years, months, days, or a phrase like "Stillborn."' }, escapeHtml(r.age_raw || '—'))}
+          ${detailRow({ label: 'Age used', tipTitle: 'Age used', tip: 'The age this archive chose for filtering and display, in years. If the record states an age directly, that is used; otherwise it is computed from dates.' }, escapeHtml(ageDisplay(r)))}
+          ${detailRow({ label: 'Age source', tipTitle: 'Age source', tip: 'Where the age came from: stated in the record, computed from birth & death years, computed from birth & burial years, or unknown (for Baby / Infant records).' }, escapeHtml(ageSourceLabel(r.filter_age_source)))}
+          ${detailRow({ label: 'Block', tipTitle: 'Block', tip: "A named section of Oakland Cemetery — the largest piece of grave geography. Blocks contain lots; lots contain spaces." }, escapeHtml(r.block || '—'))}
+          ${detailRow({ label: 'Lot / Space', tipTitle: 'Lot / Space', tip: "Within the block, a lot is a family-sized plot; a space is an individual gravesite inside that lot." }, escapeHtml((r.lot || '—') + ' / ' + (r.space || '—')))}
+          ${detailRow({ label: 'Plot owner', tipTitle: 'Plot owner', tip: "The name the cemetery has on file as the lot's owner — usually a parent or relative who purchased the plot. For anatomical donors this reads \"Deeded Body Program.\"" }, escapeHtml(r.owner_note || '—'))}
+          ${detailRow({ label: 'Record type', tipTitle: 'Record type', tip: 'Which bucket this match falls into: Core match, Burial proxy, or Baby / Infant. See the Overview glossary for details.' }, `<span ${flagTipAttrs(r.filter_flag)}>${escapeHtml(flagLabel(r.filter_flag))}</span>`)}
+        </div>
+
+        <div class="mini-title" style="margin-top: 22px;"><span class="term" data-tip-title="Original record line" data-tip="The raw transcribed line from the interment.net ledger. All of the parsed fields above come from this string — so when something looks odd, the source line is ground truth.">Original record line</span></div>
+        <div class="raw-line">${escapeHtml(r.raw)}</div>
+
+        
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="drawerPin">${pinned ? '★ Unpin' : 'Pin'}</button>
+          <a class="btn" href="${escapeHtml(r.source_url)}" target="_blank" rel="noopener">View source page ↗</a>
+        </div>
+      `;
+
+      $('#drawerClose').addEventListener('click', closeDrawer);
+      $('#drawerPin').addEventListener('click', () => {
+        togglePin(id);
+        renderBrowse();
+        
+        
+        openDrawer(id); // refresh
+      });
+
+      $('#drawer').classList.add('open');
+      $('#drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      $('#drawer').classList.remove('open');
+      $('#drawerBackdrop').classList.remove('open');
+    }
+
+    // ===========================================================
+    //   Timeline
+    // ===========================================================
+    function renderTimeline() {
+      const svg = $('#timelineSvg');
+      const tt = $('#tlTooltip');
+      // Count deaths per year (using filter_year_used)
+      const counts = {};
+      for (let y = 1900; y <= 2000; y++) counts[y] = 0;
+      RECORDS.forEach(r => {
+        if (r._year != null && r._year >= 1900 && r._year <= 2000) counts[r._year]++;
+      });
+      const years = Object.keys(counts).map(y => +y);
+      const maxV = Math.max(1, ...Object.values(counts));
+
+      const W = 1000, H = 320, pad = { l: 36, r: 14, t: 14, b: 36 };
+      const innerW = W - pad.l - pad.r;
+      const innerH = H - pad.t - pad.b;
+      const bw = innerW / years.length;
+
+      const selectedYear = state.year;
+
+      let html = '';
+      // horizontal gridlines
+      const gridSteps = 4;
+      for (let i = 0; i <= gridSteps; i++) {
+        const yv = Math.round((maxV / gridSteps) * i);
+        const y = pad.t + innerH - (yv / maxV) * innerH;
+        html += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y}" y2="${y}" stroke="#c4b89e" stroke-dasharray="2 3" />`;
+        html += `<text x="${pad.l - 6}" y="${y + 3}" text-anchor="end" font-size="10" fill="#6b5e4e">${yv}</text>`;
+      }
+      // bars
+      years.forEach((y, i) => {
+        const v = counts[y];
+        const h = (v / maxV) * innerH;
+        const x = pad.l + i * bw;
+        const by = pad.t + innerH - h;
+        const selCls = (selectedYear === y) ? 'selected' : '';
+        html += `<rect class="tl-bar ${selCls}" data-year="${y}" x="${x + 0.5}" y="${by}" width="${Math.max(1, bw - 1)}" height="${h || 0}" />`;
+      });
+      // x-axis: decade labels
+      for (let y = 1900; y <= 2000; y += 10) {
+        const i = y - 1900;
+        const x = pad.l + i * bw + bw / 2;
+        html += `<line x1="${x}" x2="${x}" y1="${pad.t + innerH}" y2="${pad.t + innerH + 4}" stroke="#8a7d5d" />`;
+        html += `<text x="${x}" y="${pad.t + innerH + 18}" text-anchor="middle" font-size="11" fill="#4a4035">${y}</text>`;
+      }
+      // axis line
+      html += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${pad.t + innerH}" y2="${pad.t + innerH}" stroke="#8a7d5d" />`;
+
+      svg.innerHTML = html;
+
+      // Bar interactions
+      svg.querySelectorAll('.tl-bar').forEach(bar => {
+        const y = +bar.dataset.year;
+        bar.addEventListener('mouseenter', () => {
+          const rect = bar.getBoundingClientRect();
+          const wrap = $('.timeline-wrap').getBoundingClientRect();
+          tt.textContent = `${y} · ${counts[y]} recorded`;
+          tt.style.left = (rect.left - wrap.left + rect.width / 2) + 'px';
+          tt.style.top = (rect.top - wrap.top) + 'px';
+          tt.classList.add('show');
+        });
+        bar.addEventListener('mouseleave', () => tt.classList.remove('show'));
+        bar.addEventListener('click', () => {
+          state.year = (state.year === y) ? null : y;
+          renderTimeline();
+          renderYearList();
+        });
+      });
+
+      renderYearList();
+    }
+
+    function renderYearList() {
+      const y = state.year;
+      const info = $('#yearCount');
+      if (y == null) {
+        info.textContent = 'All years shown. Click a bar to focus on one year.';
+        $('#yearList').innerHTML = '';
+        return;
+      }
+      const rows = RECORDS.filter(r => r._year === y).sort((a, b) =>
+        (a.last_name + a.first_name).localeCompare(b.last_name + b.first_name));
+      info.innerHTML = `<strong>${rows.length}</strong> record${rows.length === 1 ? '' : 's'} recorded in ${y}`;
+      $('#yearList').innerHTML = `
+        <div class="grounds-grid">
+          ${rows.map(r => `
+            <div class="block-card" data-id="${r._id}">
+              <div class="bname">${escapeHtml(titleName(r))}</div>
+              <div class="bcount">${escapeHtml(ageDisplay(r))} · ${escapeHtml(r.block)}</div>
+              <div class="bnames">${escapeHtml(r.owner_note || '')}</div>
+            </div>
+          `).join('')}
+        </div>`;
+      $('#yearList').querySelectorAll('.block-card').forEach(c => {
+        c.addEventListener('click', () => openDrawer(+c.dataset.id));
+      });
+    }
+
+    // ===========================================================
+    //   Grounds (blocks)
+    // ===========================================================
+    function renderGrounds() {
+      const byBlock = {};
+      RECORDS.forEach(r => {
+        if (!byBlock[r.block]) byBlock[r.block] = [];
+        byBlock[r.block].push(r);
+      });
+      const entries = Object.entries(byBlock).sort((a, b) => b[1].length - a[1].length);
+      $('#groundsGrid').innerHTML = entries.map(([block, list]) => `
+        <div class="block-card ${state.block_selected === block ? 'selected' : ''}" data-block="${escapeHtml(block)}">
+          <div class="bname">${escapeHtml(block)}</div>
+          <div class="bcount">${list.length} child${list.length === 1 ? '' : 'ren'}</div>
+          <div class="bnames">${list.slice(0, 4).map(r => escapeHtml(titleName(r))).join(' · ')}${list.length > 4 ? '…' : ''}</div>
+        </div>
+      `).join('');
+      $('#groundsGrid').querySelectorAll('.block-card').forEach(c => {
+        c.addEventListener('click', () => {
+          state.block_selected = (state.block_selected === c.dataset.block) ? null : c.dataset.block;
+          renderGrounds();
+          renderBlockDetail();
+        });
+      });
+      renderBlockDetail();
+    }
+    function renderBlockDetail() {
+      const b = state.block_selected;
+      if (!b) { $('#blockDetail').innerHTML = ''; return; }
+      const list = RECORDS.filter(r => r.block === b).sort((a, b) =>
+        (a._year ?? 9999) - (b._year ?? 9999) || a.last_name.localeCompare(b.last_name));
+      $('#blockDetail').innerHTML = `
+        <div class="card">
+          <h3 style="margin-bottom:2px;">Block ${escapeHtml(b)}</h3>
+          <p style="margin-top:0; color: var(--ink-muted); font-style: italic;">${list.length} children in this block.</p>
+          <table class="records-table">
+            <thead><tr><th>Name</th><th>Year</th><th>Age</th><th data-tip-title="Lot · Space" data-tip="Within a block, a lot is a family-sized plot and a space is a single gravesite inside that lot.">Lot · Space</th><th data-tip-title="Plot owner" data-tip="Whoever the cemetery has on file as the lot's owner — typically the child's parent or a relative who purchased the plot. For anatomical donors this reads &quot;Deeded Body Program.&quot;">Plot owner</th></tr></thead>
+            <tbody>
+              ${list.map(r => `
+                <tr data-id="${r._id}" class="${state.pinned.some(p => p.id === r._id) ? 'pinned' : ''}">
+                  <td class="name-cell">${escapeHtml(r.name)}</td>
+                  <td>${escapeHtml(r._year ?? '—')}</td>
+                  <td>${escapeHtml(ageDisplay(r))}</td>
+                  <td>${escapeHtml(r.lot || '—')} · ${escapeHtml(r.space || '—')}</td>
+                  <td>${escapeHtml(r.owner_note || '—')}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      $('#blockDetail').querySelectorAll('tr[data-id]').forEach(tr => {
+        tr.addEventListener('click', () => openDrawer(+tr.dataset.id));
+      });
+    }
+
+    // ===========================================================
+    //   Memorial Stories
+    // ===========================================================
+    function togglePin(id) {
+      const i = state.pinned.findIndex(p => p.id === id);
+      if (i >= 0) state.pinned.splice(i, 1);
+      else state.pinned.push({ id, note: '' });
+      saveState();
+    }
+    function movePinned(id, dir) {
+      const i = state.pinned.findIndex(p => p.id === id);
+      if (i < 0) return;
+      const j = i + dir;
+      if (j < 0 || j >= state.pinned.length) return;
+      const [p] = state.pinned.splice(i, 1);
+      state.pinned.splice(j, 0, p);
+      saveState();
+    }
+
+    function renderPinned() {
+      const ul = $('#pinnedList');
+      if (!state.pinned.length) {
+        ul.innerHTML = `<div class="empty-note">No records pinned yet. Pin children from <em>Browse &amp; Search</em>, or click any memorial card.</div>`;
+        return;
+      }
+      ul.innerHTML = state.pinned.map((p, idx) => {
+        const r = RECORDS.find(x => x._id === p.id);
+        if (!r) return '';
+        return `
+          <li class="pinned-item" data-id="${p.id}">
+            <div class="pn-head">
+              <div class="pn-name">${escapeHtml(titleName(r))}</div>
+              <div class="pn-meta">${escapeHtml(ageDisplay(r))} · ${escapeHtml(r._year ?? '')} · ${escapeHtml(r.block)}</div>
+            </div>
+            <textarea data-id="${p.id}" class="pn-note" placeholder="A line for the story about this child…">${escapeHtml(p.note || '')}</textarea>
+            <div class="pn-actions">
+              <button class="btn small" data-act="up" data-id="${p.id}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button class="btn small" data-act="down" data-id="${p.id}" ${idx === state.pinned.length - 1 ? 'disabled' : ''}>↓</button>
+              <button class="btn small" data-act="open" data-id="${p.id}">View record</button>
+              <button class="btn small btn-ghost" data-act="remove" data-id="${p.id}">Remove</button>
+            </div>
+          </li>`;
+      }).join('');
+      ul.querySelectorAll('.pn-note').forEach(t => {
+        t.addEventListener('input', e => {
+          const id = +t.dataset.id;
+          const p = state.pinned.find(x => x.id === id);
+          if (p) { p.note = e.target.value; saveState();  }
+        });
+      });
+      ul.querySelectorAll('button[data-act]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = +btn.dataset.id;
+          const act = btn.dataset.act;
+          if (act === 'remove') { togglePin(id);   renderBrowse(); }
+          else if (act === 'up') { movePinned(id, -1);   }
+          else if (act === 'down') { movePinned(id, 1);   }
+          else if (act === 'open') { openDrawer(id); }
+        });
+      });
+    }
+
+    function renderStoryPreview() {
+      const title = state.storyTitle || 'Untitled Memorial';
+      const narr = state.storyNarrative;
+      const entries = state.pinned.map(p => {
+        const r = RECORDS.find(x => x._id === p.id);
+        if (!r) return '';
+        return `
+          <div class="memorial-entry">
+            <div class="me-left">
+              <div class="nm">${escapeHtml(titleName(r))}</div>
+              <div class="ls">${escapeHtml(lifespan(r))}</div>
+              <div class="bl">${escapeHtml(ageDisplay(r))} · Block ${escapeHtml(r.block)} · Lot ${escapeHtml(r.lot || '—')} · Space ${escapeHtml(r.space || '—')}</div>
+            </div>
+            <div class="me-right">
+              ${p.note ? `<div class="note">${escapeHtml(p.note)}</div>` : ''}
+              <div class="raw">${escapeHtml(r.raw)}</div>
+            </div>
+          </div>`;
+      }).join('');
+      $('#storyPreview').innerHTML = `
+        <h2>${escapeHtml(title)}</h2>
+        ${narr ? `<div class="narr">${escapeHtml(narr)}</div>` : `<div class="empty-note">Your narrative will appear here as you type.</div>`}
+        ${entries || '<div class="empty-note" style="margin-top:14px;">Pinned children will be listed here.</div>'}`;
+    }
+
+    function wireStoryEvents() {
+      $('#storyTitle').addEventListener('input', e => {
+        state.storyTitle = e.target.value; saveState(); 
+      });
+      $('#storyNarrative').addEventListener('input', e => {
+        state.storyNarrative = e.target.value; saveState(); 
+      });
+      $('#exportStoryHtml').addEventListener('click', exportStoryHtml);
+      $('#printStory').addEventListener('click', () => window.print());
+      $('#clearStory').addEventListener('click', () => {
+        if (!confirm('Clear title, narrative, all pinned records, and personal notes? This cannot be undone.')) return;
+        state.pinned = []; state.storyTitle = ''; state.storyNarrative = ''; state.annotations = {};
+        $('#storyTitle').value = ''; $('#storyNarrative').value = '';
+        saveState();   renderBrowse();
+      });
+    }
+
+    // ===========================================================
+    //   Exports
+    // ===========================================================
+    function exportFilteredCsv() {
+      const rows = sortRows(getFiltered());
+      const cols = ['name','last_name','first_name','sex','birth_raw','death_raw','burial_raw','age_raw','age_years','filter_age_used','filter_age_source','filter_year_used','filter_flag','block','lot','space','owner_note','source_page','source_url','raw'];
+      const esc = v => {
+        if (v == null) return '';
+        const s = String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      };
+      const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => esc(r[c])).join(','))).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'oakland_children_filtered.csv';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportStoryHtml() {
+      const title = state.storyTitle || 'Untitled Memorial';
+      const content = $('#storyPreview').innerHTML;
+      const html = `<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>${escapeHtml(title)} · Oakland Cemetery Memorial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'EB Garamond', Georgia, serif; max-width: 780px; margin: 48px auto; padding: 0 24px; background: #efe7d5; color: #2a2520; line-height: 1.6; }
+h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 2.4rem; text-align: center; color: #1e2522; letter-spacing: 0.03em; }
+.narr { white-space: pre-wrap; margin: 16px 0 24px; }
+.memorial-entry { display: grid; grid-template-columns: 1fr 2fr; gap: 22px; padding: 18px 0; border-top: 1px solid #c4b89e; }
+.memorial-entry:last-child { border-bottom: 1px solid #c4b89e; }
+.me-left .nm { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; color: #2a2520; }
+.me-left .ls { font-style: italic; color: #4a4035; margin-top: 2px; }
+.me-left .bl { font-size: 0.85rem; color: #6b5e4e; margin-top: 4px; }
+.me-right .note { font-style: italic; color: #4a4035; }
+.me-right .raw { margin-top: 8px; font-family: 'Courier New', monospace; font-size: 0.8rem; color: #6b5e4e; }
+.empty-note { font-style: italic; color: #6b5e4e; text-align: center; }
+footer { border-top: 1px solid #c4b89e; margin-top: 36px; padding-top: 14px; color: #6b5e4e; font-style: italic; font-size: 0.9rem; text-align: center; }
+</style></head><body>${content}
+<footer>Oakland Cemetery, Iowa City, Iowa · Source: interment.net · Compiled in the Oakland Memorial Archive</footer>
+</body></html>`;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeTitle = (title || 'memorial').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      a.href = url; a.download = `${safeTitle || 'memorial'}.html`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // ===========================================================
+    //   Tooltips (for jargon terms with [data-tip])
+    // ===========================================================
+    function initTooltips() {
+      const tip = $('#globalTooltip');
+      const titleEl = tip.querySelector('.tip-title');
+      const bodyEl = tip.querySelector('.tip-body');
+      let currentTarget = null;
+
+      function findTipEl(el) {
+        while (el && el !== document.body && el.nodeType === 1) {
+          if (el.hasAttribute && el.hasAttribute('data-tip')) return el;
+          el = el.parentElement;
+        }
+        return null;
+      }
+
+      function showFor(el) {
+        const body = el.getAttribute('data-tip');
+        if (!body) return;
+        const title = el.getAttribute('data-tip-title') || '';
+        titleEl.textContent = title;
+        titleEl.style.display = title ? 'block' : 'none';
+        bodyEl.textContent = body;
+        tip.classList.add('show');
+        tip.setAttribute('aria-hidden', 'false');
+        positionFor(el);
+      }
+
+      function positionFor(el) {
+        const r = el.getBoundingClientRect();
+        // Measure tooltip after content is set
+        const tw = tip.offsetWidth;
+        const th = tip.offsetHeight;
+        const margin = 8;
+        // Prefer below; if too close to bottom, flip above
+        let top = r.bottom + margin;
+        if (top + th > window.innerHeight - 6) {
+          top = Math.max(6, r.top - th - margin);
+        }
+        // Center horizontally, clamp to viewport
+        let left = r.left + (r.width / 2) - (tw / 2);
+        left = Math.max(6, Math.min(left, window.innerWidth - tw - 6));
+        tip.style.top = top + 'px';
+        tip.style.left = left + 'px';
+      }
+
+      function hide() {
+        tip.classList.remove('show');
+        tip.setAttribute('aria-hidden', 'true');
+        currentTarget = null;
+      }
+
+      document.addEventListener('mouseover', e => {
+        const el = findTipEl(e.target);
+        if (el && el !== currentTarget) {
+          currentTarget = el;
+          showFor(el);
+        }
+      }, true);
+      document.addEventListener('mouseout', e => {
+        if (!currentTarget) return;
+        const to = e.relatedTarget;
+        if (to && (currentTarget === to || currentTarget.contains(to))) return;
+        // If cursor left current target entirely, hide
+        if (currentTarget && !currentTarget.contains(to)) hide();
+      }, true);
+      document.addEventListener('focusin', e => {
+        const el = findTipEl(e.target);
+        if (el) { currentTarget = el; showFor(el); }
+      });
+      document.addEventListener('focusout', e => {
+        if (currentTarget === e.target) hide();
+      });
+      window.addEventListener('scroll', () => {
+        if (currentTarget) positionFor(currentTarget);
+      }, true);
+      window.addEventListener('resize', () => {
+        if (currentTarget) positionFor(currentTarget);
+      });
+      // Tap-to-show on touch: a single tap on a .term toggles the tooltip.
+      // Skip clicks on interactive elements so we don't interfere with their
+      // native behavior (label → input toggle, th → sort, etc.).
+      document.addEventListener('click', e => {
+        const el = findTipEl(e.target);
+        if (!el) { hide(); return; }
+        if (el.closest('button, input, select, textarea, a, th, label')) return;
+        if (currentTarget === el && tip.classList.contains('show')) { hide(); }
+        else { currentTarget = el; showFor(el); }
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') hide();
+      });
+    }
+
+    // ===========================================================
+    //   Boot
+    // ===========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initTabs();
+      populateBlockSelect();
+      renderOverview();
+      renderBrowse();
+      wireBrowseEvents();
+      
+      initTooltips();
+      // Story fields
+      $('#storyTitle').value = state.storyTitle || '';
+      $('#storyNarrative').value = state.storyNarrative || '';
+      // Drawer close
+      $('#drawerBackdrop').addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+    });
+  </script>
+</body>
+</html>
